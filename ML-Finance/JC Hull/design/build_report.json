@@ -1,0 +1,409 @@
+[
+  {
+    "chapter": 1,
+    "title": "Introduction",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_01_Introduction.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 2,
+    "title": "Futures Markets and Central Counterparties",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_02_Futures_Markets_and_Central_Counterparties.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 3,
+    "title": "Hedging Strategies Using Futures",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_03_Hedging_Strategies_Using_Futures.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 4,
+    "title": "Interest Rates",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_04_Interest_Rates.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 5,
+    "title": "Determination of Forward and Futures Prices",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_05_Determination_of_Forward_and_Futures_Prices.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 6,
+    "title": "Interest Rate Futures",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_06_Interest_Rate_Futures.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 7,
+    "title": "Swaps",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_07_Swaps.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 8,
+    "title": "Securitization and the Financial Crisis of 2007\u20138",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_08_Securitization_and_the_Financial_Crisis.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 9,
+    "title": "XVAs",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_09_XVAs.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 10,
+    "title": "Mechanics of Options Markets",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_10_Mechanics_of_Options_Markets.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 11,
+    "title": "Properties of Stock Options",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_11_Properties_of_Stock_Options.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 12,
+    "title": "Trading Strategies Involving Options",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_12_Trading_Strategies_Involving_Options.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 13,
+    "title": "Binomial Trees",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_13_Binomial_Trees.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 14,
+    "title": "Wiener Processes and It\u00f4&#x27;s Lemma",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_14_Wiener_Processes_and_Itos_Lemma.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 15,
+    "title": "The Black\u2013Scholes\u2013Merton Model",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_15_The_Black_Scholes_Merton_Model.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 16,
+    "title": "Employee Stock Options",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_16_Employee_Stock_Options.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 17,
+    "title": "Options on Stock Indices and Currencies",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_17_Options_on_Stock_Indices_and_Currencies.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 18,
+    "title": "Futures Options and Black&#x27;s Model",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_18_Futures_Options_and_Blacks_Model.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 19,
+    "title": "The Greek Letters",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_19_The_Greek_Letters.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 20,
+    "title": "Volatility Smiles and Volatility Surfaces",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_20_Volatility_Smiles_and_Volatility_Surfaces.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 21,
+    "title": "Basic Numerical Procedures",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_21_Basic_Numerical_Procedures.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 22,
+    "title": "Value at Risk and Expected Shortfall",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_22_Value_at_Risk_and_Expected_Shortfall.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 23,
+    "title": "Estimating Volatilities and Correlations",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_23_Estimating_Volatilities_and_Correlations.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 24,
+    "title": "Credit Risk",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_24_Credit_Risk.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 25,
+    "title": "Credit Derivatives",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_25_Credit_Derivatives.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 26,
+    "title": "Exotic Options",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_26_Exotic_Options.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 27,
+    "title": "More on Models and Numerical Procedures",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_27_More_on_Models_and_Numerical_Procedures.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 28,
+    "title": "Martingales and Measures",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_28_Martingales_and_Measures.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 29,
+    "title": "Interest Rate Derivatives: The Standard Market Models",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_29_Interest_Rate_Derivatives_Standard_Market_Models.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 30,
+    "title": "Convexity, Timing, and Quanto Adjustments",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_30_Convexity_Timing_and_Quanto_Adjustments.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 31,
+    "title": "Equilibrium Models of the Short Rate",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_31_Equilibrium_Models_of_the_Short_Rate.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 32,
+    "title": "No-Arbitrage Models of the Short Rate",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_32_No_Arbitrage_Models_of_the_Short_Rate.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 33,
+    "title": "Modeling Forward Rates",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_33_Modeling_Forward_Rates.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 34,
+    "title": "Swaps Revisited",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_34_Swaps_Revisited.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 35,
+    "title": "Energy and Commodity Derivatives",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_35_Energy_and_Commodity_Derivatives.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 36,
+    "title": "Real Options",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_36_Real_Options.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  },
+  {
+    "chapter": 37,
+    "title": "Derivatives Mishaps and What We Can Learn from Them",
+    "pdf": "C:\\Users\\agarw\\OneDrive\\Desktop\\JC_Hull\\pdfs\\Chapter_37_Derivatives_Mishaps_and_What_We_Can_Learn_from_Them.pdf",
+    "stats": {
+      "katexErrors": 0,
+      "errSamples": [],
+      "overflows": [],
+      "mErr": ""
+    }
+  }
+]

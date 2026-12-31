@@ -1,0 +1,155 @@
+/* Quantitative Finance Mastery Monograph: stylesheet.
+   Styles plain Pandoc HTML; classes are needed only where the spec says so.
+   All print measures are mm/pt. Rationale and rules: DESIGN_SPEC.md */
+
+@font-face{font-family:Literata;src:url(fonts/literata-latin-standard-normal.woff2);font-weight:200 900}
+@font-face{font-family:Literata;src:url(fonts/literata-latin-standard-italic.woff2);font-weight:200 900;font-style:italic}
+@font-face{font-family:Literata;src:url(fonts/literata-latin-ext-standard-normal.woff2);font-weight:200 900;unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:Literata;src:url(fonts/literata-latin-ext-standard-italic.woff2);font-weight:200 900;font-style:italic;unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-standard-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-standard-italic.woff2);font-weight:100 900;font-stretch:62% 125%;font-style:italic}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-ext-standard-normal.woff2);font-weight:100 900;font-stretch:62% 125%;unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1EFF,U+20A0-20C0}
+/* Iosevka: Greek and box-drawing files only load where those glyphs occur */
+@font-face{font-family:Iosevka;src:url(fonts/iosevka-latin-400-normal.woff2)}
+@font-face{font-family:Iosevka;src:url(fonts/iosevka-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Iosevka;src:url(fonts/iosevka-greek-400-normal.woff2);unicode-range:U+370-3FF}
+@font-face{font-family:Iosevka;src:url(fonts/iosevka-greek-700-normal.woff2);font-weight:700;unicode-range:U+370-3FF}
+@font-face{font-family:Iosevka;src:url(fonts/iosevka-extra-400-normal.woff2);unicode-range:U+100-130,U+2000-2012,U+2015-2017,U+201F-2BFF}
+@font-face{font-family:Iosevka;src:url(fonts/iosevka-extra-700-normal.woff2);font-weight:700;unicode-range:U+100-130,U+2000-2012,U+2015-2017,U+201F-2BFF}
+
+:root{
+  /* colour */
+  --ink:#000; --quiet:#565956; --rule:#BFC5B8; --paper:#fff;
+  --pad:#EEF4E0;          /* the computation pad: worked numbers only */
+  --pad-line:#D3DFBC;     /* pad grid, chapter plates only */
+  --plum:#5B1A4A;         /* structure: numbers, links */
+  /* data colours: same meanings as monograph_style.py. Never text. */
+  --call:#1F63C6; --put:#C75B00; --hedge:#12946F; --other:#9B3FA0;
+  /* type */
+  --serif:Literata,Georgia,serif; --sans:Archivo,"Segoe UI",sans-serif; --mono:Iosevka,Consolas,monospace;
+  /* measure: hang + text = 170mm */
+  --hang:34mm; --text:136mm;
+}
+
+@page{
+  size:A4; margin:22mm 0 21mm; /* side margins live on body, so page width is constant and Chrome never rescales */
+  @top-left{content:"Quantitative Finance Mastery Monograph";font:400 7.5pt Archivo;color:#565956;vertical-align:bottom;padding:0 0 6mm 20mm}
+  @bottom-right{content:counter(page);font:600 9pt Archivo;vertical-align:top;padding:6mm 20mm 0 0}
+}
+@page opener{margin:0; @top-left{content:none} @top-right{content:none} @bottom-right{content:none}}
+
+*{box-sizing:border-box}
+html{font:400 10pt/1.5 var(--serif);color:var(--ink);background:var(--paper);
+  font-optical-sizing:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0 auto;width:210mm;padding:0 20mm 0 calc(20mm + var(--hang));
+  hyphens:auto;overflow-wrap:break-word;font-variant-numeric:lining-nums}
+p{margin:0 0 2.6mm;orphans:3;widows:3}
+a{color:var(--plum);text-decoration-thickness:.4pt;text-underline-offset:.15em}
+a:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+strong{font-weight:650}
+ul,ol{margin:0 0 3mm;padding-left:5mm} li{margin-bottom:1mm;break-inside:avoid} li>p{margin-bottom:1mm}
+li::marker{color:var(--quiet)}
+hr{display:none} /* source "---" separators: headings already do this job */
+
+/* ---- headings: number hangs, title aligns with text ---- */
+h1,h2,h3,h4{font-family:var(--sans);text-wrap:balance;hyphens:none;break-after:avoid;break-inside:avoid;margin:0;font-variant-numeric:lining-nums}
+h2{position:relative;font-size:19pt;font-weight:640;line-height:1.14;letter-spacing:-.008em;margin:14mm 0 4.5mm}
+h3{position:relative;font-size:12pt;font-weight:640;line-height:1.25;margin:7.5mm 0 2mm}
+h4{font-size:10pt;font-weight:640;line-height:1.35;margin:5mm 0 1.2mm}
+h2:has(.hull){min-height:12.5mm}
+h2+h3{margin-top:4mm}
+.num{position:absolute;right:100%;width:var(--hang);color:var(--plum);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+h2 .hull{display:block;font-size:8.5pt;font-weight:400;letter-spacing:0;color:var(--quiet);margin-top:1mm}
+
+/* ---- chapter opener ---- */
+.opener{page:opener;break-after:page;position:relative;height:296.5mm;width:210mm;
+  margin-left:calc(-1*var(--hang) - 20mm);overflow:hidden}
+.opener .plate{display:block;width:210mm;height:118mm;margin:0;max-width:none}
+.opener header{display:grid;grid-template-columns:var(--hang) var(--text);margin:11mm 20mm 0;align-items:baseline}
+.opener .chapter{font:700 50pt/1 var(--sans);font-stretch:75%;color:var(--plum);letter-spacing:-.02em}
+.opener h1{font-size:31pt;font-weight:680;line-height:1.06;letter-spacing:-.015em}
+.opener .thesis{margin:7mm 20mm 0 calc(20mm + var(--hang));font-size:11.5pt;line-height:1.5}
+.opener .contents{position:absolute;left:calc(20mm + var(--hang));right:20mm;bottom:17mm;columns:2;column-gap:8mm;
+  list-style:none;padding:0;margin:0;font:400 8.5pt/1.3 var(--sans)}
+.opener .contents li{display:grid;grid-template-columns:7mm 1fr;margin:0 0 1.5mm}
+.opener .contents li>span{color:var(--plum);font-weight:640;font-variant-numeric:lining-nums tabular-nums}
+.opener .contents a{color:inherit;text-decoration:none}
+
+/* ---- mathematics ---- */
+.katex{font-size:1.13em;font-variant-numeric:normal} /* matches KaTeX x-height to Literata */
+.katex-display{margin:3mm 0 3.6mm;break-inside:avoid}
+.katex-display>.katex{text-align:left;padding-left:5mm}
+.katex-display>.katex>.katex-html>.katex-tag{color:var(--quiet)}
+.key{border-block:1.2pt solid var(--ink);margin:4mm 0 5mm;padding:1mm 0;break-inside:avoid}
+.key .katex-display{margin:2.6mm 0}
+/* equation wider than the text measure: borrow the margin column */
+.katex-display.wide>.katex{padding-left:0}
+/* a final answer is ruled off twice, as an accountant rules a total */
+.answer{display:inline-block;border-bottom:2.4pt double currentColor;padding-bottom:.12em}
+
+/* ---- the computation pad: worked examples and solutions ---- */
+.pad{background:var(--pad);margin:3mm 0 6mm calc(-1*var(--hang));padding:4.5mm 5mm 3mm var(--hang);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pad>:first-child{margin-top:0}
+.pad .num{padding-left:5mm;font-size:9.5pt;line-height:15pt}
+.pad .given{break-after:avoid;font-family:var(--sans);font-size:9pt}
+.problem{margin-bottom:3mm;break-after:avoid}
+
+/* ---- notes: kind hangs in the margin ---- */
+blockquote,.note{position:relative;margin:4.5mm 0 5mm;padding-top:2mm;border-top:.6pt solid var(--ink);
+  font:400 9pt/1.46 var(--sans);break-inside:avoid;font-variant-numeric:lining-nums}
+.note[data-kind]{margin-left:calc(-1*var(--hang));padding-left:var(--hang)}
+.note[data-kind]::before{content:attr(data-kind);position:absolute;left:0;font-weight:640}
+.note.trap{border-top-width:2.4pt}
+blockquote>:last-child,.note>:last-child{margin-bottom:0}
+
+/* ---- tables ---- */
+table{border-collapse:collapse;width:100%;margin:4mm 0 5.5mm;font:400 8.5pt/1.32 var(--sans);font-stretch:88%;
+  font-variant-numeric:lining-nums tabular-nums;border-block:1.2pt solid var(--ink);hyphens:none}
+thead{display:table-header-group} tr{break-inside:avoid} table{break-inside:avoid} table.long{break-inside:auto} /* long: over 25 rows */
+th{font-weight:640;text-align:left;vertical-align:bottom;border-bottom:.6pt solid var(--ink)}
+th,td{padding:1.15mm 3mm 1.15mm 0} th:last-child,td:last-child{padding-right:0} td{vertical-align:baseline}
+table .katex{font-size:1.06em}
+tr.total td{border-top:.6pt solid var(--ink);font-weight:640} /* the sum row */
+caption,figcaption{font:400 8.5pt/1.42 var(--sans);text-align:left;font-variant-numeric:lining-nums}
+caption{padding-bottom:1.8mm} caption b,figcaption b{font-weight:640}
+.wide{margin-left:calc(-1*var(--hang));width:calc(var(--hang) + var(--text))}  /* tables of 8+ columns, wide code, figures */
+table.dense{font-size:7.4pt;font-stretch:75%} table.dense :is(th,td){padding-right:1.8mm} /* 11+ columns */
+
+/* ---- figures: drawn at final size, never scaled in print ---- */
+figure{margin:5mm 0 6mm;break-inside:avoid}
+figure img{display:block;max-width:100%;height:auto}
+figcaption{margin-top:2.2mm;max-width:var(--text)}
+figure.wide figcaption{margin-left:var(--hang)}
+
+/* ---- code ---- */
+code{font:400 .94em var(--mono);font-variant-ligatures:none;hyphens:none}
+pre{margin:3.5mm 0 5mm;padding:2.6mm 0;border-block:.6pt solid var(--rule);font:400 8.3pt/1.36 var(--mono);
+  white-space:pre;overflow-x:auto;orphans:4;widows:4}
+pre code{font:inherit}
+pre.wide{font-size:8pt}
+pre.diagram{line-height:1.15;border:0;break-inside:avoid}
+.sourceCode .kw,.sourceCode .cf,.sourceCode .im{font-weight:700} .sourceCode .co,.co{color:var(--quiet)}
+.sourceCode a{color:inherit;text-decoration:none}
+
+/* ---- screen only ---- */
+@media screen{
+  body{margin-block:0 20mm}
+  .opener{height:auto;min-height:296.5mm}
+}
+@media screen and (max-width:215mm){
+  :root{--hang:0mm}
+  html{font-size:17px}
+  body{width:auto;max-width:42rem;padding:0 1.1rem}
+  .num,.note[data-kind]::before{position:static;display:block;width:auto}
+  .pad .num{padding-left:0}
+  .wide,.note[data-kind]{margin-left:0;width:auto;padding-left:0}
+  .pad{margin-inline:-1.1rem;padding-inline:1.1rem}
+  .opener{width:auto;min-height:0;margin:0 -1.1rem 2rem;padding-bottom:1rem}
+  .opener .plate{width:100%;height:auto}
+  .opener header{display:block;margin:1.5rem 1.1rem 0} .opener h1{font-size:1.9rem}
+  .opener .thesis{margin:1.2rem 1.1rem;font-size:1.05rem}
+  .opener .contents{position:static;columns:1;margin:0 1.1rem;font-size:.95rem}
+  table{display:block;overflow-x:auto;font-size:.85rem} .katex-display{overflow-x:auto;overflow-y:hidden}
+}
+table.numeric :is(th,td):not(:first-child){text-align:right}

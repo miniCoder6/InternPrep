@@ -1,0 +1,206 @@
+{
+  "1": [
+    {
+      "file": "figures/ch01_a_bis_market_size.svg",
+      "caption": "<b>Figure 1-A (Hull Fig. 1.1).</b> BIS total principal underlying OTC vs. exchange-traded derivatives (1998\u20132019). Portfolio compression flattened OTC notional after 2007.",
+      "alt": "Time series of OTC and exchange-traded derivatives notional from 1998 to 2019",
+      "width": "text",
+      "anchor": "Market Size"
+    },
+    {
+      "file": "figures/ch01_b_aapl_payoffs.svg",
+      "caption": "<b>Figure 1-B (Hull Fig. 1.3).</b> Net profit on 100-share AAPL option contracts from Tables 1.2\u20131.3 (green shaded profit, grey shaded loss).",
+      "alt": "Two-panel profit diagram for AAPL long call and short put",
+      "width": "wide",
+      "anchor": "6.3 Hull's Two AAPL Option Trade Examples"
+    },
+    {
+      "file": "figures/ch01_c_hedge_vs_speculate.svg",
+      "caption": "<b>Figure 1-C (Hull Figs. 1.4 &amp; 1.5).</b> Left: Protective put caps downside at $26,500 while retaining upside. Right: Embedded option leverage vs. direct equity.",
+      "alt": "Two-panel comparison of protective put hedging and option leverage",
+      "width": "wide",
+      "anchor": "8.2 Hedging with Options"
+    }
+  ],
+  "2": [
+    {
+      "file": "figures/ch02_a_convergence.svg",
+      "caption": "<b>Figure 2-A (Hull Fig. 2.1).</b> Convergence of futures price to spot price as delivery approaches under contango and backwardation.",
+      "alt": "Two-panel futures to spot convergence diagram",
+      "width": "wide",
+      "anchor": "2.3"
+    },
+    {
+      "file": "figures/ch02_b_margin_trajectory.svg",
+      "caption": "<b>Figure 2-B.</b> Daily margin account trajectory (Hull Table 2.1, 2 long gold futures). Breaching the $9,000 maintenance threshold triggers variation calls back to $12,000.",
+      "alt": "Daily margin account balance with maintenance threshold and margin calls",
+      "width": "text",
+      "anchor": "2.4"
+    }
+  ],
+  "3": [
+    {
+      "file": "figures/ch03_a_min_var_hedge.svg",
+      "caption": "<b>Figure 3-A (Hull Fig. 3.3 &amp; Example 3.3).</b> Hedged portfolio variance reaches its global minimum at $h^* = \\rho\\sigma_S/\\sigma_F = 0.778$ ($R^2 = 86.1\\%$).",
+      "alt": "Convex quadratic curve of portfolio variance against hedge ratio",
+      "width": "text",
+      "anchor": "3.4"
+    }
+  ],
+  "4": [
+    {
+      "file": "figures/ch04_a_curves_and_convexity.svg",
+      "caption": "<b>Figure 4-A (Hull Figs. 4.1\u20134.2).</b> Left: Bootstrapped zero curve vs. implied step forward rates (Tables 4.3\u20134.4). Right: Bond price convexity lies strictly above the duration tangent.",
+      "alt": "Zero and forward curves alongside bond price convexity vs duration tangent",
+      "width": "wide",
+      "anchor": "4.7"
+    }
+  ],
+  "5": [
+    {
+      "file": "figures/ch05_a_convenience_yield.svg",
+      "caption": "<b>Figure 5-A.</b> Cost of carry $c = r + u$ vs. convenience yield $y$ determines whether commodity futures trade in contango ($y < r+u$) or backwardation ($y > r+u$).",
+      "alt": "Futures term structures for varying convenience yields",
+      "width": "text",
+      "anchor": "5.11"
+    }
+  ],
+  "6": [
+    {
+      "file": "figures/ch06_a_convexity_bias.svg",
+      "caption": "<b>Figure 6-A.</b> Eurodollar and 3-month SOFR convexity adjustment ($\\frac{1}{2}\\sigma^2 T_1 T_2$, with $\\sigma = 1.2\\%$): bias grows quadratically with horizon.",
+      "alt": "Quadratic growth of Eurodollar and SOFR convexity bias over maturity",
+      "width": "text",
+      "anchor": "6.3"
+    }
+  ],
+  "7": [
+    {
+      "file": "figures/ch07_a_exposure_profiles.svg",
+      "caption": "<b>Figure 7-A.</b> Credit exposure profiles: IRS exposure peaks near $T/3$ (amortizing cash flows vs. diffusion), while currency swap exposure rises until final principal exchange.",
+      "alt": "IRS hump-shaped credit exposure vs monotonically rising currency swap exposure",
+      "width": "text",
+      "anchor": "7.11"
+    }
+  ],
+  "8": [
+    {
+      "file": "figures/ch08_a_case_shiller.svg",
+      "caption": "<b>Figure 8-A (Hull Fig. 8.4).</b> S&amp;P/Case\u2013Shiller Composite-10 U.S. House Price Index (1987\u20132020), showing the 2000\u20132006 bubble and nationwide crash.",
+      "alt": "Historical S&P/Case-Shiller Composite-10 house price index 1987 to 2020",
+      "width": "text",
+      "anchor": "8.2"
+    },
+    {
+      "file": "figures/ch08_b_waterfall_and_copula.svg",
+      "caption": "<b>Figure 8-B.</b> Left: Resecuritization cliff risk\u2014CDO\u00b2 AAA is 100% wiped out before CDO AAA loses a dollar, which wipes out before ABS AAA begins losing. Right: Rising $\\rho$ cuts Equity EL while exploding CDO AAA EL.",
+      "alt": "Tranche loss profiles and Vasicek Gaussian copula correlation sensitivity",
+      "width": "wide",
+      "anchor": "7.2"
+    }
+  ],
+  "9": [
+    {
+      "file": "figures/ch09_a_xva_bridge.svg",
+      "caption": "<b>Figure 9-A.</b> Illustrative XVA valuation waterfall bridging theoretical risk-free no-default value to live dealer desk pricing.",
+      "alt": "XVA waterfall chart from no-default value to desk price",
+      "width": "text",
+      "anchor": "1. Big-Picture"
+    }
+  ],
+  "10": [
+    {
+      "file": "figures/ch10_a_four_positions.svg",
+      "caption": "<b>Figure 10-A (Hull Figs. 10.1\u201310.4).</b> Payoff/profit symmetry across all four basic European option positions ($K = 50, c = 4, p = 3$).",
+      "alt": "Four-panel long call, short call, long put, short put profit diagrams",
+      "width": "wide",
+      "anchor": "10.2"
+    }
+  ],
+  "11": [
+    {
+      "file": "figures/ch11_a_early_exercise_boundary.svg",
+      "caption": "<b>Figure 11-A (Hull Fig. 11.7).</b> Critical free-boundary $S^*(t)$ separating continuation from immediate exercise for a non-dividend American put.",
+      "alt": "American put early-exercise boundary over time to expiration",
+      "width": "text",
+      "anchor": "11.6"
+    }
+  ],
+  "12": [
+    {
+      "file": "figures/ch12_a_straddle.svg",
+      "caption": "<b>Figure 12-A.</b> Bottom straddle profit ($K=40, c=4.76, p=0.81$) combining long call and long put.",
+      "alt": "Straddle profit diagram",
+      "width": "text",
+      "anchor": "12.4"
+    },
+    {
+      "file": "figures/ch12_b_spreads_gallery.svg",
+      "caption": "<b>Figure 12-B.</b> Payoff profiles for bull call spread, bear put spread, butterfly spread, and iron/call condor.",
+      "alt": "Four-panel gallery of option spread strategies",
+      "width": "wide",
+      "anchor": "12.3"
+    }
+  ],
+  "13": [
+    {
+      "file": "figures/ch13_a_binomial_convergence.svg",
+      "caption": "<b>Figure 13-A.</b> Odd\u2013even sawtooth oscillation as the CRR binomial tree ($S_0=K=50$) converges toward the Black\u2013Scholes\u2013Merton price.",
+      "alt": "CRR binomial tree price oscillating around BSM exact price as n increases",
+      "width": "text",
+      "anchor": "13.9"
+    }
+  ],
+  "14": [
+    {
+      "file": "figures/ch14_a_fbm_paths.svg",
+      "caption": "<b>Figure 14-A.</b> Simulated fractional Brownian motion paths (Cholesky construction): rough anti-persistent ($H=0.12$, rough volatility), standard Brownian ($H=0.50$), and long-memory persistent ($H=0.85$).",
+      "alt": "Three fractional Brownian motion paths comparing Hurst parameters H=0.12, 0.50, and 0.85",
+      "width": "text",
+      "anchor": "14.8"
+    }
+  ],
+  "15": [
+    {
+      "file": "figures/ch15_a_lognormal_centres.svg",
+      "caption": "<b>Figure 15-A.</b> Skew separates the three centres of a lognormal stock price ($S_0 = 40$, $\\mu = 16\\%$, $\\sigma = 45\\%$, $T = 1.5$ years).",
+      "alt": "Right-skewed lognormal density with mode, median, and mean marked",
+      "width": "text",
+      "anchor": "15.1"
+    },
+    {
+      "file": "figures/ch15_b_call_value.svg",
+      "caption": "<b>Figure 15-B.</b> Call value of Example 15.6 ($4.76$ at $S_0 = 42$) sits strictly above intrinsic payoff ($K = 40, r = 10\\%, \\sigma = 20\\%, T = 0.5$).",
+      "alt": "Call option value above intrinsic payoff",
+      "width": "text",
+      "anchor": "15.8"
+    }
+  ],
+  "16": [
+    {
+      "file": "figures/ch16_a_eso_discount.svg",
+      "caption": "<b>Figure 16-A.</b> Pre-vesting forfeiture, post-vesting departure exits, and suboptimal early exercise ($M K$) reduce ESO fair value below a 10-year marketable call.",
+      "alt": "ESO value below regular call value across stock prices",
+      "width": "text",
+      "anchor": "16.4"
+    }
+  ],
+  "17": [
+    {
+      "file": "figures/ch17_a_snapshot_17_1.svg",
+      "caption": "<b>Figure 17-A (Business Snapshot 17.1).</b> Bodie's time-diversification paradox: physical shortfall probability falls with horizon $T$, yet the no-arbitrage guarantee cost rises monotonically toward $S_0$.",
+      "alt": "Two-panel comparison of shortfall probability falling vs guarantee put cost rising with horizon",
+      "width": "wide",
+      "anchor": "17.4"
+    }
+  ],
+  "18": [
+    {
+      "file": "figures/ch18_a_futures_style.svg",
+      "caption": "<b>Figure 18-A.</b> Futures-style option margining eliminates upfront discounting, raising the quoted futures-style price by $e^{rT}$ above Black's regular premium.",
+      "alt": "Regular Black-76 vs futures-style option values",
+      "width": "text",
+      "anchor": "18.11"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "19": [
+    {
+      "file": "figures/ch19_a_greeks_by_maturity.svg",
+      "caption": "<b>Figure 19-A (Hull Figs. 19.3, 19.7, 19.8, 19.10).</b> Black\u2013Scholes\u2013Merton call delta, gamma, theta, and vega across spot price and remaining time to maturity ($K=50$, $r=5\\%$, $\\sigma=25\\%$).",
+      "alt": "Four-panel call delta, gamma, theta, and vega by maturity",
+      "width": "wide",
+      "anchor": "Section 19.3"
+    },
+    {
+      "file": "figures/ch19_b_gamma_theta.svg",
+      "caption": "<b>Figure 19-B (Hull Figs. 19.8 &amp; 19.9).</b> Left: Long-gamma vs. negative-theta trade-off\u2014delta-neutral option sellers profit only inside the $\\pm\\sigma S\\sqrt{\\Delta t}$ breakeven band. Right: ATM time decay accelerates sharply as $T \\to 0$.",
+      "alt": "Delta-hedged gamma-theta breakeven parabola and ATM vs ITM/OTM call theta decay",
+      "width": "wide",
+      "anchor": "Section 19.6"
+    }
+  ],
+  "20": [
+    {
+      "file": "figures/ch20_a_fx_equity_smiles.svg",
+      "caption": "<b>Figure 20-A (Hull Figs. 20.1 &amp; 20.3).</b> Implied volatility shapes: currency options exhibit a symmetric U-smile (heavy left and right tails relative to lognormal), whereas post-1987 equity indices exhibit a pronounced downward skew.",
+      "alt": "Comparison of symmetric FX volatility smile and skewed equity index smirk",
+      "width": "wide",
+      "anchor": "Section 20.3"
+    }
+  ],
+  "21": [
+    {
+      "file": "figures/ch21_a_tree_convergence_and_fd.svg",
+      "caption": "<b>Figure 21-A (Hull Figs. 21.11 &amp; 21.18).</b> Left: Control variate suppresses CRR odd\u2013even sawtooth oscillation. Right: Violating the explicit finite-difference Courant condition triggers alternating checkerboard instability.",
+      "alt": "Binomial tree sawtooth convergence vs control variate and explicit FD oscillation",
+      "width": "wide",
+      "anchor": "2.4 Convergence"
+    }
+  ],
+  "22": [
+    {
+      "file": "figures/ch22_a_var_vs_es_and_pca.svg",
+      "caption": "<b>Figure 22-A (Hull Figs. 22.1\u201322.2 &amp; Table 22.8).</b> Left: Two portfolios can share identical 99% VaR while differing sharply in Expected Shortfall (tail average). Right: Shift, twist, and butterfly loadings capture &gt;98% of Treasury curve variance.",
+      "alt": "VaR vs Expected Shortfall comparison and Treasury PCA factor loadings",
+      "width": "wide",
+      "anchor": "Section 22.1"
+    }
+  ],
+  "23": [
+    {
+      "file": "figures/ch23_a_garch_and_gjr.svg",
+      "caption": "<b>Figure 23-A (Hull Fig. 23.3).</b> Left: GARCH(1,1) volatility term structure mean-reverts toward the long-run anchor $\\sqrt{V_L}$. Right: GJR-GARCH adds a negative-return leverage jump, generating asymmetric volatility response.",
+      "alt": "GARCH(1,1) term structure mean reversion and GJR-GARCH asymmetric news impact curve",
+      "width": "wide",
+      "anchor": "Section 23.6"
+    }
+  ],
+  "24": [
+    {
+      "file": "figures/ch24_a_merton_and_vasicek.svg",
+      "caption": "<b>Figure 24-A.</b> Left: Merton's structural decomposition views equity as a call on assets and risky debt as riskless debt minus a put. Right: Higher Vasicek copula correlation shifts probability mass from the mode into catastrophic tail losses.",
+      "alt": "Merton debt/equity payoffs and Vasicek portfolio loss density by correlation",
+      "width": "wide",
+      "anchor": "Section 24.6"
+    }
+  ],
+  "25": [
+    {
+      "file": "figures/ch25_a_cds_and_cdo_correlation.svg",
+      "caption": "<b>Figure 25-A (Hull Fig. 25.3 &amp; Table 25.8).</b> Left: Rising correlation transfers expected loss from equity to senior tranches, creating a non-monotone hump in the 3\u20137% mezzanine slice. Right: Market base correlations solve the double-root ambiguity.",
+      "alt": "CDO tranche expected loss vs correlation and base correlation detachment skew",
+      "width": "wide",
+      "anchor": "Section 25.9"
+    }
+  ],
+  "26": [
+    {
+      "file": "figures/ch26_a_barrier_and_replication.svg",
+      "caption": "<b>Figure 26-A.</b> Left: Down-and-out ($c_{do}$) and down-and-in ($c_{di}$) barriers satisfy $c = c_{do} + c_{di}$ everywhere above the barrier $H$. Right: Variance swap static replication weights OTM puts and calls inversely with $K^2$.",
+      "alt": "Barrier in-out parity and variance swap static option replication weights",
+      "width": "wide",
+      "anchor": "17.2 Model-free expected variance"
+    }
+  ],
+  "27": [
+    {
+      "file": "figures/ch27_a_smiles_and_rough_vol.svg",
+      "caption": "<b>Figure 27-A.</b> Left: CEV, Heston stochastic volatility, and Merton jump-diffusion generate distinct implied smile wings. Right: Rough volatility ($H \\approx 0.1$) reproduces the empirical $T^{H-1/2}$ blow-up of short-dated ATM skew.",
+      "alt": "CEV/Heston/Merton implied smiles and rough volatility ATM skew power law",
+      "width": "wide",
+      "anchor": "3.6 Rough Volatility"
+    }
+  ],
+  "28": [
+    {
+      "file": "figures/ch28_a_measure_shift.svg",
+      "caption": "<b>Figure 28-A.</b> Changing numeraire from the $T$-maturity bond ($\\mathbb{Q}^T$) to the stock ($\\mathbb{Q}^S$) reweights outcomes by $S_T/S_0$, shifting the log-price mean upward by $+\\sigma^2 T$ ($N(d_2) \\to N(d_1)$).",
+      "alt": "Probability density mean shift under change of numeraire from bond to stock",
+      "width": "text",
+      "anchor": "Section 28.4"
+    }
+  ],
+  "29": [
+    {
+      "file": "figures/ch29_a_caplet_and_bachelier.svg",
+      "caption": "<b>Figure 29-A (Hull Fig. 29.3).</b> Left: Bachelier and shifted-Black models handle negative strikes seamlessly where unshifted Black-76 fails. Right: Spot forward-rate volatilities peak at 2\u20133 years and lie below flat cap vols beyond the peak.",
+      "alt": "Bachelier vs Black caplet prices across negative strikes and humped spot/flat caplet vols",
+      "width": "wide",
+      "anchor": "7.2 Bachelier"
+    }
+  ],
+  "30": [
+    {
+      "file": "figures/ch30_a_cms_convexity_and_quanto.svg",
+      "caption": "<b>Figure 30-A (Hull Fig. 30.1).</b> Left: Because bond price is a strictly convex function of yield, pricing off the forward bond price requires shifting the expected future yield upward ($E[y_T] &gt; y_0$). Right: Convexity bias scales linearly with maturity and quadratically with swap duration and vol.",
+      "alt": "Bond price convexity inducing upward CMS yield adjustment across maturity",
+      "width": "wide",
+      "anchor": "2.1 Forward Yield"
+    }
+  ],
+  "31": [
+    {
+      "file": "figures/ch31_a_vasicek_cir_curves.svg",
+      "caption": "<b>Figure 31-A (Hull Figs. 31.1 &amp; 31.2).</b> Left: Normal Vasicek short rates can breach zero, while CIR's $\\sqrt{r_t}$ diffusion clamps volatility near zero. Right: Depending on initial $r_0$ relative to $R(\\infty)$, Vasicek produces upward, humped, or inverted yield curves.",
+      "alt": "Vasicek vs CIR paths and three Vasicek yield curve shapes",
+      "width": "wide",
+      "anchor": "6.2 Shapes (Figure 31.2)"
+    }
+  ],
+  "32": [
+    {
+      "file": "figures/ch32_a_hw_vol_structure.svg",
+      "caption": "<b>Figure 32-A (Hull Fig. 32.3).</b> Higher mean reversion $a$ damps long-end forward-rate volatility exponentially ($\\sigma e^{-a(T-t)}$), pinning long rates while short rates retain full volatility.",
+      "alt": "Hull-White exponentially decaying forward-rate volatility for three mean-reversion speeds",
+      "width": "text",
+      "anchor": "Section 32.3"
+    }
+  ],
+  "33": [
+    {
+      "file": "figures/ch33_a_mbs_convexity_iopo.svg",
+      "caption": "<b>Figure 33-A (Business Snapshot 33.1).</b> Left: Homeowners' refinancing option truncates Agency MBS upside as rates fall, producing negative convexity. Right: Falling rates destroy IO cash flows while accelerating PO principal return.",
+      "alt": "Agency MBS negative convexity and IO vs PO strip price curves",
+      "width": "wide",
+      "anchor": "Section 33.3"
+    }
+  ],
+  "34": [
+    {
+      "file": "figures/ch34_a_exotic_swaps.svg",
+      "caption": "<b>Figure 34-A (Business Snapshot 34.4).</b> Left: Procter &amp; Gamble's 1994 5/30 swap combined short bond-duration convexity and a 5Y yield multiple, exploding above 6.5% yields. Right: In-arrears timing is strictly positive while diff/quanto drifts flip sign with correlation.",
+      "alt": "Procter & Gamble 5/30 leveraged swap payoff and timing/quanto adjustment comparison",
+      "width": "wide",
+      "anchor": "Business Snapshot 34.4"
+    }
+  ],
+  "35": [
+    {
+      "file": "figures/ch35_a_samuelson_and_electricity.svg",
+      "caption": "<b>Figure 35-A.</b> Left: The Samuelson effect\u2014mean reversion damps long-dated commodity futures volatility far below prompt volatility. Right: Non-storability of electricity produces transient 4\u00d7\u20135\u00d7 price spikes that decay rapidly.",
+      "alt": "Samuelson exponential volatility decay and electricity spot price jump spikes",
+      "width": "wide",
+      "anchor": "Section 35.3"
+    }
+  ],
+  "36": [
+    {
+      "file": "figures/ch36_a_real_options_triggers.svg",
+      "caption": "<b>Figure 36-A.</b> Left: Value-matching and smooth-pasting raise the optimal investment trigger $V^*$ well above the naive Marshallian $V = I$ breakeven. Right: Volatility widens the entry\u2013exit inaction band.",
+      "alt": "McDonald-Siegel smooth pasting investment trigger and Dixit-Pindyck hysteresis band",
+      "width": "wide",
+      "anchor": "Section 36.5"
+    }
+  ],
+  "37": [
+    {
+      "file": "figures/ch37_a_ltcm_and_accumulator.svg",
+      "caption": "<b>Figure 37-A.</b> Left: When crisis liquidity dries up and cross-trade correlations jump toward $1$, LTCM's apparent diversification collapses by more than $2\\times$. Right: Leveraged target-redemption accumulators cap upside via knock-outs while doubling downside exposure.",
+      "alt": "LTCM correlation collapse and CITIC 2x leveraged FX accumulator payoff",
+      "width": "wide",
+      "anchor": "6.1 Forensic Anatomy I"
+    }
+  ]
+}
