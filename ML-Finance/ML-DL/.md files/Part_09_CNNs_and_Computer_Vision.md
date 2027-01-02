@@ -158,8 +158,11 @@ A second picture is worth keeping, this time of the **connections**. Read it fro
 Mathematicians had convolution long before us. Goodfellow introduces it with a laser that tracks a spaceship. The sensor returns a noisy position $x(t)$ at every moment. To get a smooth estimate, average recent measurements, with weights $w(a)$ that depend on the *age* $a$ of the measurement:
 
 $$
-s(t)=(x*w)(t)=\int x(a)\,w(t-a)\,da,\qquad\text{discrete, in two dimensions:}\quad
-(\mathbf I*\mathbf K)_{ij}=\sum_{m}\sum_{n}I_{m,n}\,K_{i-m,\,j-n}.
+\begin{aligned}
+s(t)=(x*w)(t)&=\int x(a)\,w(t-a)\,da,\\
+\text{discrete, in two dimensions:}\quad
+(\mathbf I*\mathbf K)_{ij}&=\sum_{m}\sum_{n}I_{m,n}\,K_{i-m,\,j-n}.
+\end{aligned}
 $$
 
 Here $x$ is the **input**, $w$ the **kernel**, and the result the **feature map**. Notice the minus signs. As the index of the input grows, the index of the kernel falls. The kernel has been **flipped** in both directions. Substitute, and you can put the minus sign on the other factor:
@@ -579,8 +582,10 @@ These are Ng's three update formulas, and Goodfellow's equations (9.11) and (9.1
 **The same in the language of convolutions, stride 1.** Look at the first box again. A sum of products of `dZ` with a shifted input: this is a cross-correlation of the input with the error map. In the third box set $s=1$, so $u=x-h$:
 
 $$
-\mathrm d\mathbf W=\mathbf A\star\mathrm d\mathbf Z,\qquad
-\mathrm dA_{x,y}=\sum_{h,w}\mathrm dZ_{h,w}\,W_{x-h,\;y-w}=(\mathrm d\mathbf Z*\mathbf W)_{x,y}\quad\text{(true convolution, full padding)}.
+\begin{aligned}
+\mathrm d\mathbf W&=\mathbf A\star\mathrm d\mathbf Z,\\
+\mathrm dA_{x,y}&=\sum_{h,w}\mathrm dZ_{h,w}\,W_{x-h,\;y-w}=(\mathrm d\mathbf Z*\mathbf W)_{x,y}\quad\text{(true convolution, full padding)}.
+\end{aligned}
 $$
 
 There is the flip again. *The gradient of a cross-correlation is a convolution.* Compare with P7.4: a dense layer multiplies by $\mathbf W$ on the way up and by $\mathbf W^\top$ on the way down. Write the convolution as a matrix, $\mathbf z=\mathbf C\mathbf a$, and the backward pass is $\mathbf C^\top\mathrm d\mathbf z$. Transposing a Toeplitz matrix flips its kernel.
@@ -1372,8 +1377,10 @@ Multiply fifty numbers of size 0.1 and you get $10^{-50}$. Multiply fifty number
 **ResNet-50.** The deep versions use a **bottleneck**: $1\times1$ to reduce the channels, $3\times3$ on the thin volume, $1\times1$ to restore them. On 256 channels:
 
 $$
-\text{two }3\times3:\ 2\cdot9\cdot256^2=1\,179\,648;\qquad
-\text{bottleneck }256\to64\to64\to256:\ 16\,384+36\,864+16\,384=69\,632 .
+\begin{aligned}
+\text{two }3\times3:\ &2\cdot9\cdot256^2=1\,179\,648;\\
+\text{bottleneck }256\to64\to64\to256:\ &16\,384+36\,864+16\,384=69\,632 .
+\end{aligned}
 $$
 
 Seventeen times fewer weights. The whole network:
@@ -1432,11 +1439,7 @@ A normal convolution does two jobs at once. It filters in space, and it combines
 > [!MATH]
 > **The cost ratio, step by step.** Input with $n_C$ channels, output $n_H\times n_W\times n_C'$.
 >
-> $$\begin{aligned}
-> \text{normal:}\quad&n_Hn_Wn_C'\cdot f^2n_C\\
-> \text{depthwise:}\quad&n_Hn_Wn_C\cdot f^2\\
-> \text{pointwise:}\quad&n_Hn_Wn_C'\cdot n_C
-> \end{aligned}$$
+> $$\begin{aligned}\text{normal:}\quad&n_Hn_Wn_C'\cdot f^2n_C\\\text{depthwise:}\quad&n_Hn_Wn_C\cdot f^2\\\text{pointwise:}\quad&n_Hn_Wn_C'\cdot n_C\end{aligned}$$
 >
 > Divide the sum of the last two by the first:
 >
@@ -1455,7 +1458,10 @@ What is lost? Freedom. The $f\times f\times n_C\times n_C'$ weights are forced i
 Version 2 repeats a better block 17 times:
 
 $$
-n\times n\times c\ \xrightarrow[\text{ReLU6}]{\text{expansion, }1\times1}\ n\times n\times 6c\ \xrightarrow[\text{ReLU6}]{\text{depthwise, }3\times3}\ n\times n\times6c\ \xrightarrow[\textbf{linear}]{\text{projection, }1\times1}\ n\times n\times c,\qquad\text{plus skip.}
+\begin{aligned}
+n\times n\times c&\ \xrightarrow[\text{ReLU6}]{\text{expansion, }1\times1}\ n\times n\times 6c\ \xrightarrow[\text{ReLU6}]{\text{depthwise, }3\times3}\ n\times n\times6c\\
+&\xrightarrow[\textbf{linear}]{\text{projection, }1\times1}\ n\times n\times c,\qquad\text{plus skip.}
+\end{aligned}
 $$
 
 Compare with ResNet's bottleneck. ResNet goes *wide → thin → wide* and connects the wide ends. MobileNet v2 goes *thin → wide → thin* and connects the thin ends: an **inverted** residual. Why?
@@ -1510,16 +1516,16 @@ mult = lambda H, W, f, c_in, c_out: H * W * c_out * f * f * c_in
 
 direct = mult(28, 28, 5, 192, 32)                              # the exit test
 squeeze, expand = mult(28, 28, 1, 192, 16), mult(28, 28, 5, 16, 32)
-print(f"5x5 direct: {direct:,}  |  1x1 then 5x5: {squeeze:,} + {expand:,} = "
-      f"{squeeze + expand:,}  |  {direct / (squeeze + expand):.1f} times cheaper")
+print(f"5x5 direct: {direct:,} | 1x1 then 5x5: {squeeze:,} + {expand:,}\n"
+      f"  = {squeeze + expand:,} ({direct / (squeeze + expand):.1f}x cheaper)")
 print(f"parameters: {(25*192 + 1) * 32:,} against {(192 + 1) * 16 + (25*16 + 1) * 32:,}")
 
 one   = mult(28,28,1,192,64)                                   # GoogLeNet module 3a
 three = mult(28,28,1,192,96) + mult(28,28,3,96,128)
 pool  = mult(28,28,1,192,32)
 naive = one + mult(28,28,3,192,128) + direct
-print(f"module with bottlenecks {one + three + squeeze + expand + pool:,}, "
-      f"without {naive:,}; output channels {64 + 128 + 32 + 32} against {64+128+32+192}")
+print(f"module with bottlenecks {one + three + squeeze + expand + pool:,},\n"
+      f"  without {naive:,}; output ch {64 + 128 + 32 + 32} vs {64+128+32+192}")
 
 def separable(H, W, f, c, c2):  return H*W*f*f*c + H*W*c*c2
 print("Ng's 6x6x3 example:", mult(4,4,3,3,5), "against", separable(4,4,3,3,5),
@@ -1530,8 +1536,8 @@ for c2 in (32, 128, 512, 1024):
 
 c, t = 24, 6                                                   # MobileNetV2 block, 56x56x24
 e = c * t;  parts = [mult(56,56,1,c,e), 56*56*9*e, mult(56,56,1,e,c)]
-print(f"inverted residual 24->{e}->24: {parts}, sum {sum(parts):,}; plain 3x3 on {e} "
-      f"channels: {mult(56,56,3,e,e):,}")
+print(f"inverted residual 24->{e}->24: {parts}, sum {sum(parts):,}\n"
+      f"  plain 3x3 on {e} channels: {mult(56,56,3,e,e):,}")
 
 a, b, g = 1.2, 1.1, 1.15                                       # EfficientNet
 print(f"alpha*beta^2*gamma^2 = {a * b*b * g*g:.3f}")
@@ -1559,15 +1565,18 @@ with torch.device("meta"):
 ```
 
 ```text
-5x5 direct: 120,422,400  |  1x1 then 5x5: 2,408,448 + 10,035,200 = 12,443,648  |  9.7 times cheaper
+5x5 direct: 120,422,400 | 1x1 then 5x5: 2,408,448 + 10,035,200
+  = 12,443,648 (9.7x cheaper)
 parameters: 153,632 against 15,920
-module with bottlenecks 128,049,152, without 303,464,448; output channels 256 against 416
+module with bottlenecks 128,049,152,
+  without 303,464,448; output ch 256 vs 416
 Ng's 6x6x3 example: 2160 against 672 = 0.3111, formula 0.3111
   f=3, n_c'=  32: ratio 0.1424 = 1/7.02
   f=3, n_c'= 128: ratio 0.1189 = 1/8.41
   f=3, n_c'= 512: ratio 0.1131 = 1/8.84
   f=3, n_c'=1024: ratio 0.1121 = 1/8.92
-inverted residual 24->144->24: [10838016, 4064256, 10838016], sum 25,740,288; plain 3x3 on 144 channels: 585,252,864
+inverted residual 24->144->24: [10838016, 4064256, 10838016], sum 25,740,288
+  plain 3x3 on 144 channels: 585,252,864
 alpha*beta^2*gamma^2 = 1.920
   phi=1: depth x1.20, width x1.10, resolution 258, flops x1.92
   phi=3: depth x1.73, width x1.33, resolution 341, flops x7.08
@@ -1694,9 +1703,9 @@ You have 300 photographs of alpacas and no data centre. VGG was trained with 1.2
   [edges] -> [textures] -> [parts] -> [objects] -> [1000 classes]
      general  --------------------------->  special
 
-  few data:     [======== frozen =============]    [new softmax]     train the head only
-  some data:    [==== frozen ====][-- train ---]   [new softmax]     thaw the last blocks
-  many data:    [-------- train everything ----]   [new softmax]     old weights = initialization
+  few data:     [======== frozen ==========]  [new head]   train head only
+  some data:    [=== frozen ===][-- train -]  [new head]   thaw last blocks
+  many data:    [---- train everything ----]  [new head]   use as initialization
 ```
 
 Freeze more when you have less. The early layers are the last ones you should touch: they are the most general.
@@ -1830,7 +1839,7 @@ def knn(Q, own):                               # leave the image itself out
     d = ((Q.reshape(-1, 1, 64) - X[None])**2).sum(2);  d[own, own] = np.inf
     return y[d.argmin(1)]
 own = np.arange(len(X));  p0, p1 = knn(I, own), knn(I[:, :, ::-1], own)
-print("1-NN label kept after mirroring, per digit:",
+print("1-NN label kept after mirroring, per digit:\n ",
       {int(k): round(float((p1 == y)[y == k].mean()), 2) for k in range(10)})
 print("accuracy on the true images:", round(float((p0 == y).mean()), 3))
 ```
@@ -1842,7 +1851,8 @@ std of an almost empty image: lam=0 -> 1.00, lam=0.01 -> 0.010
 raw: std left 0.713, right 0.036
 GCN: std left 1.439, right 0.072
 LCN: std left 1.009, right 1.009
-1-NN label kept after mirroring, per digit: {0: 0.99, 1: 0.65, 2: 0.17, 3: 0.01, 4: 0.6, 5: 0.0, 6: 0.0, 7: 0.03, 8: 0.86, 9: 0.16}
+1-NN label kept after mirroring, per digit:
+  {0: 0.99, 1: 0.65, 2: 0.17, 3: 0.01, 4: 0.6, 5: 0.0, 6: 0.0, 7: 0.03, 8: 0.86, 9: 0.16}
 accuracy on the true images: 0.988
 ```
 
@@ -2158,8 +2168,8 @@ def encode(objects, S=3, C=3):                    # object: (x, y, h, w, class) 
         k = int(np.argmax(shape))
         Y[row, col, k, :5] = 1, x * S - col, y * S - row, hc, wc
         Y[row, col, k, 5 + c] = 1
-        print(f"  class {c}: cell (row {row}, col {col}), IoU with anchors "
-              f"{np.round(shape, 2)} -> anchor {k}, vector {np.round(Y[row, col, k], 2)}")
+        print(f"  class {c}: cell ({row}, {col}), IoU {np.round(shape, 2)}"
+              f" -> anchor {k}\n    vector {np.round(Y[row, col, k], 2)}")
     return Y
 
 def decode(Y, thresh=0.6):
@@ -2172,8 +2182,8 @@ def decode(Y, thresh=0.6):
     return out
 print("two objects with their midpoints in one cell:")
 Y = encode([(0.50, 0.80, 0.55, 0.18, 0), (0.52, 0.75, 0.22, 0.50, 1)])
-print("target tensor", Y.shape, "| decoded:", [(c, np.round(b, 2).tolist())
-                                               for _, c, b in decode(Y)])
+print("target tensor", Y.shape, "\n  decoded:", [(c, np.round(b, 2).tolist())
+                                                 for _, c, b in decode(Y)])
 
 def nms(boxes, scores, thresh=0.5):
     order, keep = list(np.argsort(-np.asarray(scores), kind="stable")), []
@@ -2192,9 +2202,12 @@ for t in (0.3, 0.5, 0.7): print(f"NMS at IoU {t}: keep {nms(boxes, scores, t)}")
 ```text
 quiz: 2x2 and 2x3 boxes, overlap 1x1 -> 0.1111
 two objects with their midpoints in one cell:
-  class 0: cell (row 2, col 1), IoU with anchors [0.88 0.24] -> anchor 0, vector [1.   0.5  0.4  1.65 0.54 1.   0.   0.  ]
-  class 1: cell (row 2, col 1), IoU with anchors [0.25 0.94] -> anchor 1, vector [1.   0.56 0.25 0.66 1.5  0.   1.   0.  ]
-target tensor (3, 3, 2, 8) | decoded: [(0, [0.41, 0.53, 0.59, 1.08]), (1, [0.27, 0.64, 0.77, 0.86])]
+  class 0: cell (2, 1), IoU [0.88 0.24] -> anchor 0
+    vector [1.   0.5  0.4  1.65 0.54 1.   0.   0.  ]
+  class 1: cell (2, 1), IoU [0.25 0.94] -> anchor 1
+    vector [1.   0.56 0.25 0.66 1.5  0.   1.   0.  ]
+target tensor (3, 3, 2, 8)
+  decoded: [(0, [0.41, 0.53, 0.59, 1.08]), (1, [0.27, 0.64, 0.77, 0.86])]
 IoU with box 0: [1.0, 0.88, 0.0, 0.0, 0.54, 0.0]
 IoU with box 2: [0.0, 0.0, 1.0, 0.76, 0.0, 0.35]
 NMS at IoU 0.3: keep [0, 2]
@@ -2316,14 +2329,14 @@ flowchart TB
 The transposed convolution, seen as stamping:
 
 ```text
-   input 2x2           filter 3x3          stamp each input value at distance s = 2, add overlaps
+   input 2x2      filter 3x3     stamp each input at stride s=2, add overlaps
 
-    2  1               1 2 1               stamp of "2"      stamp of "1"
-    3  2               2 0 1               2 4 2 . .         . . 1 2 1
-                       0 2 1               4 0 2 . .    +    . . 2 0 1    +  "3"  +  "2"
-                                           0 4 2 . .         . . 0 2 1
-                                           . . . . .         . . . . .
-                                           . . . . .         . . . . .
+    2  1          1 2 1          stamp of "2"    stamp of "1"
+    3  2          2 0 1          2 4 2 . .       . . 1 2 1
+                  0 2 1          4 0 2 . .   +   . . 2 0 1   +  "3"  +  "2"
+                                 0 4 2 . .       . . 0 2 1
+                                 . . . . .       . . . . .
+                                 . . . . .       . . . . .
 ```
 
 ### Step 3 — Full development
@@ -2577,9 +2590,9 @@ Your first reflex, after this Part, is a ConvNet with a softmax over $K$ employe
 ```text
   SIAMESE NETWORK: two pictures, ONE set of weights
 
-   picture i --> [ ConvNet, weights theta ] --> f(x_i)  128 numbers --+
-                          || same theta                                +--> d = || f(x_i) - f(x_j) ||^2
-   picture j --> [ ConvNet, weights theta ] --> f(x_j)  128 numbers --+       small: same person
+   pic i -> [ ConvNet, weights theta ] -> f(x_i) 128-d --+
+                       || same theta                     +-> d = ||f(x_i)-f(x_j)||^2
+   pic j -> [ ConvNet, weights theta ] -> f(x_j) 128-d --+   small = same person
 
   TRIPLET LOSS: what training does to the space
 
@@ -2621,7 +2634,10 @@ $$
 Now the constant function fails, since $0+\alpha\le0$ is false. Turn the wish into a loss. If it is fulfilled, the loss is zero. If not, the loss is the size of the violation:
 
 $$
-\boxed{\;\mathcal L(A,P,N)=\max\Big(\lVert f(A)-f(P)\rVert^2-\lVert f(A)-f(N)\rVert^2+\alpha,\ 0\Big)\;},\qquad J=\sum_{i=1}^m\mathcal L\big(A^{(i)},P^{(i)},N^{(i)}\big).
+\begin{gathered}
+\boxed{\;\mathcal L(A,P,N)=\max\Big(\lVert f(A)-f(P)\rVert^2-\lVert f(A)-f(N)\rVert^2+\alpha,\ 0\Big)\;},\\
+J=\sum_{i=1}^m\mathcal L\big(A^{(i)},P^{(i)},N^{(i)}\big).
+\end{gathered}
 $$
 
 You know this shape: it is the **hinge** of the support vector machine (P3.4), with the same role for the margin. Being right is not enough; be right with room to spare.
@@ -2940,7 +2956,7 @@ $$
 > [!MATH]
 > **Why this is invariant.** Let the picture be stripes that fit the cell, shifted by the phase $\psi$: $I=\cos(fx'+\psi)$. For a bell curve that is wide compared with the wavelength,
 >
-> $$s_0=\sum_{x,y}e^{-\beta r^2}\cos(fx')\cos(fx'+\psi)\approx A\cos\psi,\qquad s_1=\sum_{x,y}e^{-\beta r^2}\cos\!\big(fx'+\tfrac\pi2\big)\cos(fx'+\psi)\approx A\sin\psi,$$
+> $$\begin{aligned}s_0&=\sum_{x,y}e^{-\beta r^2}\cos(fx')\cos(fx'+\psi)\approx A\cos\psi,\\ s_1&=\sum_{x,y}e^{-\beta r^2}\cos\!\big(fx'+\tfrac\pi2\big)\cos(fx'+\psi)\approx A\sin\psi,\end{aligned}$$
 >
 > using $\cos u\cos v=\frac12[\cos(u-v)+\cos(u+v)]$, where the fast term sums to almost zero. Hence
 >
@@ -3026,7 +3042,7 @@ print("stripes move by  | simple cell | complex cell")
 for ph in (0, np.pi / 4, np.pi / 2, np.pi):
     I = grating(0, ph);  print(f"{ph / (2*np.pi):.3f} of a period | {simple(I)/top:11.2f}"
                                f" | {complex_(I)/top:12.2f}")
-print("orientation tuning of the complex cell:", {d: round(float(
+print("orientation tuning of the complex cell:\n ", {d: round(float(
       complex_(grating(np.radians(d), 0)) / top), 2) for d in (0, 5, 10, 20, 45, 90)})
 print("contrast reversal: simple", round(float(simple(-grating(0, 0)) / top), 2),
       "| complex", round(float(complex_(-grating(0, 0)) / top), 2))
@@ -3038,7 +3054,8 @@ stripes move by  | simple cell | complex cell
 0.125 of a period |        0.71 |         1.00
 0.250 of a period |        0.00 |         1.00
 0.500 of a period |       -1.00 |         1.00
-orientation tuning of the complex cell: {0: 1.0, 5: 0.94, 10: 0.78, 20: 0.38, 45: 0.01, 90: 0.0}
+orientation tuning of the complex cell:
+  {0: 1.0, 5: 0.94, 10: 0.78, 20: 0.38, 45: 0.01, 90: 0.0}
 contrast reversal: simple -1.0 | complex 1.0
 ```
 

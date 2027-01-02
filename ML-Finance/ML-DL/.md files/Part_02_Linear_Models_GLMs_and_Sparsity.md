@@ -155,9 +155,11 @@ The predictions $\boldsymbol\Phi\mathbf w$ are combinations of these arrows, so 
 Assume $y_n=\mathbf w^\top\boldsymbol\phi_n+\varepsilon_n$ with $\varepsilon_n\sim\mathcal N(0,\beta^{-1})$, independent. Then
 
 $$
-\ln p(\mathbf y\mid\mathbf w,\beta)=\sum_{n=1}^N\ln\mathcal N(y_n\mid\mathbf w^\top\boldsymbol\phi_n,\beta^{-1})
-=\frac N2\ln\beta-\frac N2\ln2\pi-\beta E_D(\mathbf w),
-\qquad E_D(\mathbf w)=\frac12\lVert\mathbf y-\boldsymbol\Phi\mathbf w\rVert^2
+\begin{aligned}
+\ln p(\mathbf y\mid\mathbf w,\beta)&=\sum_{n=1}^N\ln\mathcal N(y_n\mid\mathbf w^\top\boldsymbol\phi_n,\beta^{-1})
+=\frac N2\ln\beta-\frac N2\ln2\pi-\beta E_D(\mathbf w),\\
+E_D(\mathbf w)&=\frac12\lVert\mathbf y-\boldsymbol\Phi\mathbf w\rVert^2
+\end{aligned}
 $$
 
 The weights appear only in $E_D$. So *maximizing the likelihood over $\mathbf w$ is minimizing the squared error*, whatever $\beta$ is.
@@ -1109,18 +1111,19 @@ In our seven messages "offer" carries $0.47$ bits, "sports" and "price" $0.29$, 
 import numpy as np
 
 spam = ["million dollar offer", "secret offer today", "secret is secret"]
-ham = ["low price for valued customer", "play secret sports today", "sports is healthy", "low price pizza"]
+ham = ["low price for valued customer", "play secret sports today",
+       "sports is healthy", "low price pizza"]
 vocab = sorted({w for d in spam + ham for w in d.split()})
 count = lambda docs: np.array([sum(d.split().count(w) for d in docs) for w in vocab])
 
-counts = np.stack([count(spam), count(ham)])                                   # (classes, words)
-log_theta = np.log((counts + 1) / (counts.sum(1, keepdims=True) + len(vocab)))  # add-one smoothing
+counts = np.stack([count(spam), count(ham)])                         # (classes, words)
+log_theta = np.log((counts + 1) / (counts.sum(1, keepdims=True) + len(vocab)))
 log_prior = np.log(np.array([3, 4]) / 7)
 
 def posterior(message):
     b = log_prior + log_theta @ count([message])
     B = b.max()
-    return np.exp(b - (B + np.log(np.exp(b - B).sum())))                       # log-sum-exp
+    return np.exp(b - (B + np.log(np.exp(b - B).sum())))             # log-sum-exp
 
 assert abs(posterior("secret offer")[0] - 0.875) < 1e-3
 assert abs(posterior("secret price")[0] - 0.439) < 1e-3
@@ -1315,7 +1318,8 @@ with one-hot $\mathbf y_n$. This is the **multiclass cross-entropy**: minus the 
 import numpy as np
 
 def sigmoid(z):
-    return np.where(z >= 0, 1 / (1 + np.exp(-np.abs(z))), np.exp(-np.abs(z)) / (1 + np.exp(-np.abs(z))))
+    ez = np.exp(-np.abs(z))
+    return np.where(z >= 0, 1 / (1 + ez), ez / (1 + ez))
 
 def cost(W, b, X, Y, lam=0.0):
     """Mean cross-entropy computed from the scores: no log(0), no overflow."""
@@ -1339,7 +1343,7 @@ def fit(X, Y, lr=0.5, n_iter=2000, lam=0.0):
 rng = np.random.default_rng(0)
 m = 400
 Y = (rng.random((1, m)) < 0.5).astype(float)
-X = rng.normal(size=(2, m)) + np.array([[1.0], [-0.5]]) * (2 * Y - 1)     # two Gaussian clouds
+X = rng.normal(size=(2, m)) + np.array([[1.0], [-0.5]]) * (2 * Y - 1)
 
 # Gradient check: always do it once.
 W0, b0, eps = rng.normal(size=(2, 1)), 0.3, 1e-6
@@ -1351,7 +1355,7 @@ for j in range(2):
 
 W, b = fit(X, Y)
 accuracy = np.mean((sigmoid(W.T @ X + b) > 0.5) == Y)
-assert accuracy > 0.84                          # theory (P2.5): the true weights are (2, -1), bias 0
+assert accuracy > 0.84                   # true weights are (2, -1), bias 0
 ```
 
 The loss is computed from the *score*: $-y\ln\sigma(a)-(1-y)\ln(1-\sigma(a))=\ln(1+e^a)-ya$. That is why deep-learning libraries want "logits" (`from_logits=True`) and fuse softmax with cross-entropy. For small dense problems use Newton; for medium and large batch problems L-BFGS; for streams SGD.
@@ -2281,7 +2285,7 @@ def lasso_cd(X, y, lam, w=None, tol=1e-10, max_sweeps=10_000):
         biggest = 0.0
         for j in range(len(w)):
             old = w[j]
-            w[j] = soft(X[:, j] @ r + a[j] * old, lam) / a[j]      # c_j uses the partial residual
+            w[j] = soft(X[:, j] @ r + a[j] * old, lam) / a[j]      # uses partial residual
             r -= X[:, j] * (w[j] - old)
             biggest = max(biggest, abs(w[j] - old))
         if biggest < tol:
@@ -2289,7 +2293,7 @@ def lasso_cd(X, y, lam, w=None, tol=1e-10, max_sweeps=10_000):
     return w
 
 def ista(X, y, lam, n_iter=2000):
-    L = np.linalg.norm(X, 2) ** 2                                  # largest eigenvalue of X'X
+    L = np.linalg.norm(X, 2) ** 2                                  # max eig of X'X
     w = np.zeros(X.shape[1])
     for _ in range(n_iter):
         w = soft(w - X.T @ (X @ w - y) / L, lam / L)
@@ -2300,10 +2304,11 @@ X = rng.normal(size=(50, 10)); w_true = np.array([2, -1.5, 0, 0, .8, 0, 0, 0, 0,
 y = X @ w_true + rng.normal(0, 0.5, 50)
 lam = 12.0
 w = lasso_cd(X, y, lam)
-g = X.T @ (y - X @ w)                                              # the optimality certificate
-assert np.allclose(g[w != 0], lam * np.sign(w[w != 0])) and np.all(np.abs(g) <= lam + 1e-6)
+g = X.T @ (y - X @ w)                                              # optimality certificate
+assert np.allclose(g[w != 0], lam * np.sign(w[w != 0]))
+assert np.all(np.abs(g) <= lam + 1e-6)
 assert np.allclose(w, ista(X, y, lam), atol=1e-6)
-assert np.all(lasso_cd(X, y, 1.001 * np.abs(X.T @ y).max()) == 0)  # everything off just above lambda_max
+assert np.all(lasso_cd(X, y, 1.001 * np.abs(X.T @ y).max()) == 0)  # all off above lam_max
 ```
 
 ### Step 5 — Cross-book synthesis

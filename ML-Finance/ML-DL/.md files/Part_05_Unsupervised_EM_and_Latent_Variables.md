@@ -271,7 +271,7 @@ Single linkage builds exactly the edges of the minimum spanning tree of the poin
 
 **Bayesian hierarchical clustering.** A dendrogram always looks convincing, even on pure noise. Heller and Ghahramani replaced the distance by a hypothesis test. When subtrees $i$ and $j$ are candidates for a merge into $k$, let $\mathcal H_k$ say that all data below $k$ come from *one* component:
 
-$$p(\mathcal D_k\mid\mathcal H_k)=\int\prod_{n\in\mathcal D_k}p(\mathbf x_n\mid\boldsymbol\theta)\,p(\boldsymbol\theta)\,d\boldsymbol\theta,\qquad p(\mathcal D_k\mid T_k)=\pi_kp(\mathcal D_k\mid\mathcal H_k)+(1-\pi_k)p(\mathcal D_i\mid T_i)p(\mathcal D_j\mid T_j).$$
+$$\begin{aligned}p(\mathcal D_k\mid\mathcal H_k)&=\int\prod_{n\in\mathcal D_k}p(\mathbf x_n\mid\boldsymbol\theta)\,p(\boldsymbol\theta)\,d\boldsymbol\theta,\\ p(\mathcal D_k\mid T_k)&=\pi_kp(\mathcal D_k\mid\mathcal H_k)+(1-\pi_k)p(\mathcal D_i\mid T_i)p(\mathcal D_j\mid T_j).\end{aligned}$$
 
 Merge the pair with the largest posterior $r_k=\pi_kp(\mathcal D_k\mid\mathcal H_k)/p(\mathcal D_k\mid T_k)$, and **cut where $r_k\lt0.5$**: there the data prefer to stay apart. The prior follows from a Dirichlet process (P5.10): $d_k=\alpha\Gamma(N_k)+d_id_j$ and $\pi_k=\alpha\Gamma(N_k)/d_k$, with $d=\alpha$, $\pi=1$ at the leaves. The tree then sums over exponentially many partitions, and its evidence is a lower bound on that of the Dirichlet process mixture.
 
@@ -290,7 +290,7 @@ Both are NP-hard. The key that unlocks a relaxation is the **graph Laplacian** $
 > [!MATH]
 > **The one identity to remember.** For every vector $\mathbf f\in\mathbb R^N$, one number per node,
 >
-> $$\mathbf f^\top\mathbf L\mathbf f=\sum_id_if_i^2-\sum_{i,j}W_{ij}f_if_j=\tfrac12\Big(\sum_{i,j}W_{ij}f_i^2-2\sum_{i,j}W_{ij}f_if_j+\sum_{i,j}W_{ij}f_j^2\Big)=\frac12\sum_{i,j}W_{ij}(f_i-f_j)^2 .$$
+> $$\begin{aligned}\mathbf f^\top\mathbf L\mathbf f&=\sum_id_if_i^2-\sum_{i,j}W_{ij}f_if_j\\&=\tfrac12\Big(\sum_{i,j}W_{ij}f_i^2-2\sum_{i,j}W_{ij}f_if_j+\sum_{i,j}W_{ij}f_j^2\Big)=\frac12\sum_{i,j}W_{ij}(f_i-f_j)^2 .\end{aligned}$$
 >
 > So $\mathbf f^\top\mathbf L\mathbf f$ measures how much $\mathbf f$ varies *across strong edges*. Therefore $\mathbf L\succeq0$, and $\mathbf L\mathbf 1=\mathbf 0$.
 
@@ -331,7 +331,7 @@ The signs give the triangles. The bridge nodes 3 and 4 have the smallest absolut
 
 Give every pair a similarity $s(i,k)$, typically $-\lVert\mathbf x_i-\mathbf x_k\rVert^2$, and every point a *preference* $s(k,k)$ to be a representative. Choose $c_i$, the exemplar of point $i$, to maximize $\sum_is(i,c_i)$ subject to consistency: whoever is chosen as an exemplar must choose itself. Max-sum message passing (P6.4) leads to two kinds of message:
 
-$$r(i,k)\leftarrow s(i,k)-\max_{k'\ne k}\{a(i,k')+s(i,k')\},\qquad a(i,k)\leftarrow\min\Big\{0,\;r(k,k)+\sum_{i'\notin\{i,k\}}\max\{0,r(i',k)\}\Big\},$$
+$$\begin{aligned}r(i,k)&\leftarrow s(i,k)-\max_{k'\ne k}\{a(i,k')+s(i,k')\},\\ a(i,k)&\leftarrow\min\Big\{0,\;r(k,k)+\sum_{i'\notin\{i,k\}}\max\{0,r(i',k)\}\Big\},\end{aligned}$$
 
 with $a(k,k)\leftarrow\sum_{i'\ne k}\max\{0,r(i',k)\}$. The **responsibility** $r(i,k)$ says "how much I prefer you to my best alternative". The **availability** $a(i,k)$ says "how much support I already have". Mix each new message with the old one (damping of about one half) to prevent oscillation. You never set $K$; the preference controls it. A common choice is the median similarity. The price is $O(N^2)$ per iteration, or $O(\lvert E\rvert)$ on a sparse graph.
 
@@ -571,30 +571,36 @@ For a mixture of Bernoullis: (1) initialize $\boldsymbol\mu_k$ randomly in $(0.2
 ```python
 import numpy as np
 from scipy.special import logsumexp
-from sklearn.datasets import load_digits              # 8x8 grey images, ships with sklearn
+from sklearn.datasets import load_digits        # 8x8 grey images
 
 def bernoulli_mixture(X, K, rng, iters=100):
     N, D = X.shape
     pi, mu = np.full(K, 1/K), rng.uniform(.25, .75, (K, D))
     for _ in range(iters):
-        logj = np.log(pi) + X @ np.log(mu).T + (1-X) @ np.log(1-mu).T   # ln pi_k p(x|mu_k)
+        logj = np.log(pi) + X @ np.log(mu).T + (1-X) @ np.log(1-mu).T
         lse = logsumexp(logj, axis=1, keepdims=True)
-        g = np.exp(logj - lse)                                          # responsibilities
+        g = np.exp(logj - lse)                        # responsibilities
         Nk = g.sum(0)
-        pi, mu = Nk/N, (g.T @ X + 1)/(Nk[:, None] + 2)                  # one pseudo-count
+        pi, mu = Nk/N, (g.T @ X + 1)/(Nk[:, None] + 2)  # pseudo-count 1
     return pi, mu, g, lse.sum()
 
 rng = np.random.default_rng(1)
 d = load_digits(); keep = np.isin(d.target, [2, 3, 4])
 X, y = (d.data[keep] > 7).astype(float), d.target[keep]
-pi, mu, g, ll = max((bernoulli_mixture(X, 3, rng) for _ in range(10)), key=lambda s: s[3])
+pi, mu, g, ll = max((bernoulli_mixture(X, 3, rng) for _ in range(10)),
+                    key=lambda s: s[3])
 print("mixing weights", pi.round(3), " log-lik per image", round(ll/len(X), 2))
 for k in range(3):
-    print("component", k, {int(c): int(((g.argmax(1) == k) & (y == c)).sum()) for c in (2, 3, 4)})
+    cnt = {int(c): int(((g.argmax(1) == k) & (y == c)).sum()) for c in (2, 3, 4)}
+    print("component", k, cnt)
 one = X.mean(0).clip(1e-3, 1-1e-3)
-print("a single product of Bernoullis:", round((X@np.log(one) + (1-X)@np.log(1-one)).mean(), 2))
-for row in range(8):                                                    # the three mean images
-    print("   ".join("".join(" .:*#"[int(4.99*v)] for v in mu[k].reshape(8, 8)[row]) for k in range(3)))
+sll = round((X@np.log(one) + (1-X)@np.log(1-one)).mean(), 2)
+print("a single product of Bernoullis:", sll)
+for row in range(8):                                  # three mean images
+    line = "   ".join("".join(" .:*#"[int(4.99*v)]
+                              for v in mu[k].reshape(8, 8)[row])
+                      for k in range(3))
+    print(line)
 ```
 
 ```text
@@ -864,30 +870,30 @@ The term $\hat{\mathbf V}_n$ is the whole point. $\mathbb E[x^2]=\mathbb E[x]^2+
 import numpy as np
 rng = np.random.default_rng(0); N = 500
 X = rng.multivariate_normal([0, 0], [[1, .8], [.8, 1]], N)
-miss = X[:, 0] > 0                                    # x2 is hidden whenever x1 > 0: MAR
+miss = X[:, 0] > 0                          # x2 hidden whenever x1 > 0: MAR
 Y = X.copy(); Y[miss, 1] = np.nan
 
 def em(Y, miss, add_variance, iters=300):
     m = np.nanmean(Y, 0); S = np.diag(np.nanvar(Y, 0))
     for _ in range(iters):
-        b = S[1, 0]/S[0, 0]; v = S[1, 1] - b*S[0, 1]  # regression of x2 on x1, and its variance
-        Z = Y.copy(); Z[miss, 1] = m[1] + b*(Y[miss, 0] - m[0])         # E[x2 | x1]
+        b = S[1, 0]/S[0, 0]; v = S[1, 1] - b*S[0, 1]  # reg var of x2 on x1
+        Z = Y.copy(); Z[miss, 1] = m[1] + b*(Y[miss, 0] - m[0])  # E[x2|x1]
         m = Z.mean(0); S = (Z - m).T @ (Z - m)/len(Y)
-        if add_variance: S[1, 1] += miss.mean()*v     # E[x2^2] = mean^2 + variance
+        if add_variance: S[1, 1] += miss.mean()*v     # E[x2^2]=mean^2+var
     return m, S
 naive = np.where(np.isnan(Y), np.nanmean(Y, 0), Y)
 rows = {"complete data (never available)": (X.mean(0), np.cov(X.T, bias=True)),
         "fill in the column mean": (naive.mean(0), np.cov(naive.T, bias=True)),
         "EM without the variance term": em(Y, miss, False), "EM": em(Y, miss, True)}
 for name, (m, S) in rows.items():
-    print(f"{name:32s} mean {m[1]:6.2f}  variance {S[1,1]:.2f}  covariance {S[0,1]:.2f}")
+    print(f"{name:32s} mean {m[1]:6.2f}  var {S[1,1]:.2f}  cov {S[0,1]:.2f}")
 ```
 
 ```text
-complete data (never available)  mean   0.08  variance 0.96  covariance 0.78
-fill in the column mean          mean  -0.62  variance 0.23  covariance 0.11
-EM without the variance term     mean   0.11  variance 0.81  covariance 0.81
-EM                               mean   0.11  variance 0.99  covariance 0.81
+complete data (never available)  mean   0.08  var 0.96  cov 0.78
+fill in the column mean          mean  -0.62  var 0.23  cov 0.11
+EM without the variance term     mean   0.11  var 0.81  cov 0.81
+EM                               mean   0.11  var 0.99  cov 0.81
 ```
 
 Filling in the mean ruins everything. Leaving out the variance term gives the right line and too much confidence. EM recovers the truth, although more than half of the column is gone and the visible part is a badly biased sample.
@@ -939,7 +945,8 @@ from scipy.special import logsumexp
 from scipy.stats import multivariate_normal as mvn
 
 def log_joint(X, pi, mu, S):
-    return np.stack([np.log(pi[k]) + mvn.logpdf(X, mu[k], S[k]) for k in range(len(pi))], 1)
+    return np.stack([np.log(pi[k]) + mvn.logpdf(X, mu[k], S[k])
+                     for k in range(len(pi))], 1)
 
 def em_gmm(X, K, rng, iters=200, tol=1e-8, floor=1e-6):
     N, D = X.shape
@@ -963,14 +970,16 @@ X = np.vstack([rng.normal(m, .7, (150, 2)) for m in true])
 Xt = np.vstack([rng.normal(m, .7, (150, 2)) for m in true])   # held-out set
 print(" K   log-lik      BIC   held-out")
 for K in range(1, 7):
-    pi, mu, S, g, tr = max((em_gmm(X, K, rng) for _ in range(8)), key=lambda s: s[4][-1])
-    assert (np.diff(tr) > -1e-6).all()                        # monotone, as proved
+    pi, mu, S, g, tr = max((em_gmm(X, K, rng) for _ in range(8)),
+                           key=lambda s: s[4][-1])
+    assert (np.diff(tr) > -1e-6).all()                   # monotone, as proved
     p = (K-1) + 2*K + 3*K
     print(f"{K:2d} {tr[-1]:9.1f} {-2*tr[-1] + p*np.log(len(X)):8.1f}",
           f"{logsumexp(log_joint(Xt, pi, mu, S), axis=1).sum():9.1f}")
     if K == 3:
-        lj = log_joint(X, pi, mu, S); g = np.exp(lj - logsumexp(lj, axis=1, keepdims=True))
-        q = rng.dirichlet(np.ones(3), len(X))                 # ANY q splits ln p(X) the same way
+        lj = log_joint(X, pi, mu, S)
+        g = np.exp(lj - logsumexp(lj, axis=1, keepdims=True))
+        q = rng.dirichlet(np.ones(3), len(X))  # ANY q splits ln p(X) too
         L, KL = (q*(lj - np.log(q))).sum(), (q*(np.log(q) - np.log(g))).sum()
         print(f"    random q: bound {L:.1f} + KL {KL:.1f} = {L+KL:.1f}")
 ```
@@ -1105,43 +1114,47 @@ import numpy as np
 from scipy.special import logsumexp, softmax
 
 def moe(x, t, K, rng, gated, iters=300):
-    P = np.c_[np.ones_like(x), x - x.mean()]            # features for experts and gate
+    P = np.c_[np.ones_like(x), x - x.mean()]       # features: experts & gate
     W, V, s2 = rng.normal(0, 1, (K, 2)), np.zeros((K, 2)), np.full(K, .05)
     for _ in range(iters):
-        G = softmax(P @ V.T, axis=1)                    # gate pi_k(x)
-        lj = np.log(G + 1e-300) - .5*np.log(2*np.pi*s2) - (t[:, None] - P @ W.T)**2/(2*s2)
-        ll = logsumexp(lj, axis=1, keepdims=True); g = np.exp(lj - ll)       # E-step
-        for k in range(K):                              # experts: weighted least squares
+        G = softmax(P @ V.T, axis=1)               # gate pi_k(x)
+        lj = (np.log(G + 1e-300) - .5*np.log(2*np.pi*s2)
+              - (t[:, None] - P @ W.T)**2/(2*s2))
+        ll = logsumexp(lj, axis=1, keepdims=True); g = np.exp(lj - ll)
+        for k in range(K):                         # experts: weighted WLS
             A = P.T*g[:, k]
             W[k] = np.linalg.solve(A @ P + 1e-6*np.eye(2), A @ t)
             s2[k] = g[:, k] @ (t - P @ W[k])**2/g[:, k].sum() + 1e-5
-        if gated:                                       # gate: one IRLS step per class on
-            for k in range(K):                          # soft targets g (generalized EM)
+        if gated:                                  # gate: 1 IRLS step/class
+            for k in range(K):                     # soft targets g (GEM)
                 p = softmax(P @ V.T, axis=1)[:, k]
                 H = (P.T*(p*(1 - p))) @ P + 1e-3*np.eye(2)
                 V[k] += np.linalg.solve(H, P.T @ (g[:, k] - p) - 1e-3*V[k])
-        else:                                           # mixing weights without input
+        else:                                      # unconditioned mixing
             V[:, 0] = np.log(g.mean(0) + 1e-12)
     return W, V, s2, ll.sum()
 
 rng = np.random.default_rng(0)
-t = rng.uniform(0, 1, 400)                              # forward: cause t -> effect x
-x = t + .3*np.sin(2*np.pi*t) + rng.uniform(-.05, .05, 400)     # now predict t from x
-for name, K, gated in [("one line", 1, False), ("mixture, no gate", 3, False), ("mixture of experts", 3, True)]:
-    W, V, s2, ll = max((moe(x, t, K, rng, gated) for _ in range(8)), key=lambda s: s[3])
+t = rng.uniform(0, 1, 400)                         # cause t -> effect x
+x = t + .3*np.sin(2*np.pi*t) + rng.uniform(-.05, .05, 400)
+models = [("one line", 1, False), ("mixture, no gate", 3, False),
+          ("mixture of experts", 3, True)]
+for name, K, gated in models:
+    W, V, s2, ll = max((moe(x, t, K, rng, gated) for _ in range(8)),
+                       key=lambda s: s[3])
     print(f"{name:20s} log-lik per point {ll/400:6.3f}")
 for x0 in (0.1, 0.5, 0.9):
     q = np.array([1., x0 - x.mean()]); w = softmax(V @ q); m = W @ q
-    print(f"x={x0}: gate {w.round(2)}  expert means {m.round(2)}  overall mean {w @ m:.2f}")
+    print(f"x={x0}: gate {w.round(2)}  means {m.round(2)}  overall {w @ m:.2f}")
 ```
 
 ```text
 one line             log-lik per point  0.150
 mixture, no gate     log-lik per point  1.133
 mixture of experts   log-lik per point  1.459
-x=0.1: gate [0.98 0.02 0.  ]  expert means [0.03 1.13 0.62]  overall mean 0.06
-x=0.5: gate [0.12 0.72 0.16]  expert means [0.2  0.51 0.8 ]  overall mean 0.52
-x=0.9: gate [0.   0.02 0.98]  expert means [ 0.37 -0.12  0.97]  overall mean 0.95
+x=0.1: gate [0.98 0.02 0.  ]  means [0.03 1.13 0.62]  overall 0.06
+x=0.5: gate [0.12 0.72 0.16]  means [0.2  0.51 0.8 ]  overall 0.52
+x=0.9: gate [0.   0.02 0.98]  means [ 0.37 -0.12  0.97]  overall 0.95
 ```
 
 The gate is worth a third of a nat per point. At $x=0.1$ and $x=0.9$ one expert is in charge. At $x=0.5$ the experts propose $0.20$, $0.51$ and $0.80$, exactly the three branches of the curve. The overall mean $0.52$ is no better than the middle proposal alone and hides the other two. The gate weights are less good than the experts: from the slopes of the curve the true shares are about $0.27,0.45,0.27$, but a softmax that is linear in $x$ cannot switch from one branch to three and back.
@@ -1285,25 +1298,25 @@ np.set_printoptions(suppress=True, precision=4)
 def pca(X, L):
     mean = X.mean(0)
     U, d, Vt = np.linalg.svd(X - mean, full_matrices=False)
-    return mean, Vt[:L].T, d**2/len(X)            # mean, principal axes (D x L), eigenvalues
+    return mean, Vt[:L].T, d**2/len(X)       # mean, axes (D x L), eigvals
 
 rng = np.random.default_rng(0)
-A = rng.normal(size=(5, 2))                       # a 2-D plane inside 5 dimensions
+A = rng.normal(size=(5, 2))                  # 2-D plane inside 5 dimensions
 X = rng.normal(size=(300, 2))*[3, 1] @ A.T + rng.normal(0, .1, (300, 5)) + 7
 mean, U, lam = pca(X, 2)
 Z = (X - mean) @ U
 print("eigenvalues       ", lam)
 print("variance explained", np.cumsum(lam)/lam.sum())
 err = ((X - mean - Z @ U.T)**2).sum(1).mean()
-print("mean squared reconstruction error", err.round(5), "= discarded", lam[2:].sum().round(5))
-W = Z/np.sqrt(lam[:2])                            # whitening
-print("whitened scores have identity covariance:", np.allclose(W.T @ W/300, np.eye(2)))
+print("MSE", err.round(5), "= discarded", lam[2:].sum().round(5))
+W = Z/np.sqrt(lam[:2])                       # whitening
+print("whitened covariance is I?", np.allclose(W.T @ W/300, np.eye(2)))
 ```
 
 ```text
 eigenvalues        [27.9398  1.2251  0.012   0.0103  0.0093]
 variance explained [0.957  0.9989 0.9993 0.9997 1.    ]
-mean squared reconstruction error 0.03159 = discarded 0.03159
+MSE 0.03159 = discarded 0.03159
 whitened scores have identity covariance: True
 ```
 
@@ -1497,28 +1510,31 @@ def fa_em(X, L, iters, isotropic, rng):
     for _ in range(iters):
         B = W.T/psi                                        # W^T Psi^-1
         G = np.linalg.inv(np.eye(L) + B @ W)               # only an L x L inverse
-        Ez = X @ (G @ B).T                                 # E-step: N x L posterior means
-        Szz = N*G + Ez.T @ Ez                              # sum of E[z z^T]
+        Ez = X @ (G @ B).T                      # E-step: N x L posterior means
+        Szz = N*G + Ez.T @ Ez                   # sum of E[z z^T]
         logdet = np.log(psi).sum() - np.linalg.slogdet(G)[1]
-        maha = (X**2/psi).sum() - ((X @ B.T)*Ez).sum()     # Woodbury identity
+        maha = (X**2/psi).sum() - ((X @ B.T)*Ez).sum()
         trace.append(-.5*(N*D*np.log(2*np.pi) + N*logdet + maha))
         XZ = X.T @ Ez
-        W = np.linalg.solve(Szz, XZ.T).T                   # M-step
-        psi = v - (W*XZ).sum(1)/N                          # diag of S - W (1/N) sum E[z] x^T
+        W = np.linalg.solve(Szz, XZ.T).T        # M-step
+        psi = v - (W*XZ).sum(1)/N               # diag of S - W E[z] x^T / N
         if isotropic: psi = np.full(D, psi.mean())
     return W, psi, np.array(trace)
 
 rng = np.random.default_rng(0); N, D, L = 2000, 6, 2
 W0 = rng.normal(size=(D, L)); noise = np.array([.1, .1, .1, .1, .1, 4.])
 X = rng.normal(size=(N, L)) @ W0.T + rng.normal(size=(N, D))*np.sqrt(noise)
-S = np.cov(X.T, bias=True); lam, U = np.linalg.eigh(S); lam, U = lam[::-1], U[:, ::-1]
-s2 = lam[L:].mean(); Wml = U[:, :L]*np.sqrt(lam[:L] - s2)  # closed form for PPCA
+S = np.cov(X.T, bias=True)
+lam, U = np.linalg.eigh(S); lam, U = lam[::-1], U[:, ::-1]
+s2 = lam[L:].mean(); Wml = U[:, :L]*np.sqrt(lam[:L] - s2)
 C = Wml @ Wml.T + s2*np.eye(D)
-ll = -.5*N*(D*np.log(2*np.pi) + np.linalg.slogdet(C)[1] + np.trace(np.linalg.solve(C, S)))
+ll = -.5*N*(D*np.log(2*np.pi) + np.linalg.slogdet(C)[1]
+            + np.trace(np.linalg.solve(C, S)))
 W, psi, tr = fa_em(X, L, 500, True, rng)
 assert (np.diff(tr) > -1e-6).all()
 print("PPCA  closed form", round(ll, 3), " EM", round(tr[-1], 3))
-print("      W_EM = W_ML?", np.allclose(W, Wml, atol=1e-2), "  W W^T equal?", np.allclose(W@W.T, Wml@Wml.T, atol=1e-3))
+print("      W_EM = W_ML?", np.allclose(W, Wml, atol=1e-2),
+      " W W^T equal?", np.allclose(W@W.T, Wml@Wml.T, atol=1e-3))
 W, psi, tr = fa_em(X, L, 500, False, rng)
 print("FA    EM", round(tr[-1], 3), " noise variances", psi.round(2))
 
@@ -1528,7 +1544,7 @@ P = np.c_[3*a, .5*h + .2*a] + .2*rng.normal(size=(5000, 2))
 Q = np.c_[.5*h - .2*b, 3*b] + .2*rng.normal(size=(5000, 2))
 white = lambda M: np.linalg.svd(M - M.mean(0), full_matrices=False)[0]
 print("CCA   canonical correlations", np.linalg.svd(white(P).T @ white(Q))[1].round(3))
-print("PCA   |correlation| of the two first components", abs(white(P)[:, 0] @ white(Q)[:, 0]).round(3))
+print("PCA   |corr| first comps", abs(white(P)[:, 0] @ white(Q)[:, 0]).round(3))
 ```
 
 ```text
@@ -1738,33 +1754,34 @@ def fastica(Y, rng, iters=200):                          # Y must be whitened
         if np.allclose(abs((old*V).sum(0)), 1, atol=1e-10): break
     return Y @ V
 
-def worst(S, Z):                                         # weakest |corr| of a source with its best match
+def worst(S, Z):                            # min |corr| with best match
     return abs(np.corrcoef(S.T, Z.T)[:2, 2:]).max(1).min()
 
 rng = np.random.default_rng(0); N = 5000; A = np.array([[2., 3.], [2., 1.]])
-draw = {"uniform": lambda: rng.uniform(-1, 1, (N, 2)), "Laplace": lambda: rng.laplace(size=(N, 2)),
+draw = {"uniform": lambda: rng.uniform(-1, 1, (N, 2)),
+        "Laplace": lambda: rng.laplace(size=(N, 2)),
         "Gaussian": lambda: rng.normal(size=(N, 2))}
 for name, f in draw.items():
     res = []
     for _ in range(6):
         S = f(); Y = whiten(S @ A.T); res.append(worst(S, fastica(Y, rng)))
-    print(f"{name:9s} whitening only {worst(S, Y):.3f}   FastICA on six data sets", np.round(res, 3))
+    print(f"{name:9s} white {worst(S, Y):.3f}  FastICA {np.round(res, 3)}")
 
-# slow feature analysis: a slow wave hidden under a fast one with 25 times the variance
+# SFA: a slow wave hidden under a fast one with 25x the variance
 t = np.linspace(0, 4*np.pi, 2000); slow = np.sin(t)
 X = np.c_[slow, 5*np.sin(37*t)] @ np.array([[1, .5], [.8, -1]])
 Y = whiten(X); dY = np.diff(Y, axis=0)
-lam, V = np.linalg.eigh(dY.T @ dY/len(dY))               # SMALLEST eigenvalue = slowest
+lam, V = np.linalg.eigh(dY.T @ dY/len(dY))  # SMALLEST eigenvalue = slowest
 pc1 = np.linalg.svd(X - X.mean(0), full_matrices=False)[0][:, 0]
 corr = lambda a: round(abs(np.corrcoef(a, slow)[0, 1]), 3)
-print("|corr| with the slow wave: SFA", corr(Y @ V[:, 0]), "  first principal component", corr(pc1))
+print("|corr| with slow wave: SFA", corr(Y @ V[:, 0]), " PC1", corr(pc1))
 ```
 
 ```text
-uniform   whitening only 0.750   FastICA on six data sets [1. 1. 1. 1. 1. 1.]
-Laplace   whitening only 0.752   FastICA on six data sets [1. 1. 1. 1. 1. 1.]
-Gaussian  whitening only 0.742   FastICA on six data sets [0.99  0.711 0.983 1.    0.807 0.997]
-|corr| with the slow wave: SFA 1.0   first principal component 0.038
+uniform   white 0.750  FastICA [1. 1. 1. 1. 1. 1.]
+Laplace   white 0.752  FastICA [1. 1. 1. 1. 1. 1.]
+Gaussian  white 0.742  FastICA [0.99  0.711 0.983 1.    0.807 0.997]
+|corr| with slow wave: SFA 1.0  PC1 0.038
 ```
 
 After whitening alone each source is still a mixture (0.75). FastICA finds uniform and Laplace sources perfectly, in six out of six data sets. With Gaussian sources the answer is a lottery: sometimes 1.0 by luck, sometimes 0.71. *No error message appears.* SFA finds the quiet slow wave that PCA cannot see, because PCA looks at size and SFA at tempo.
@@ -1774,30 +1791,33 @@ After whitening alone each source is still a mixture (0.75). FastICA finds unifo
 ```python
 import numpy as np
 
-def fista(X, W, lam, iters=60):                          # sparse codes for all rows of X at once
+def fista(X, W, lam, iters=60):               # sparse codes for all rows
     Z = B = np.zeros((len(X), W.shape[1])); eta, s = 1/np.linalg.norm(W, 2)**2, 1.
     for _ in range(iters):
         A = B - eta*(B @ W.T - X) @ W
-        new = np.sign(A)*np.maximum(abs(A) - eta*lam, 0) # soft threshold: exact zeros
+        new = np.sign(A)*np.maximum(abs(A) - eta*lam, 0)  # soft threshold
         s, prev = (1 + np.sqrt(1 + 4*s*s))/2, s
         B = new + (prev - 1)/s*(new - Z); Z = new
     return Z
 unit = lambda W: W/np.linalg.norm(W, axis=0)
 
-rng = np.random.default_rng(0); N, D, L = 2000, 16, 24   # twice as many atoms as dimensions
+rng = np.random.default_rng(0); N, D, L = 2000, 16, 24   # overcomplete L > D
 W0 = unit(rng.normal(size=(D, L))); Z0 = np.zeros((N, L))
-for z in Z0: z[rng.choice(L, 3, replace=False)] = rng.choice([-1, 1], 3)*rng.uniform(1, 2, 3)
+for z in Z0:
+    z[rng.choice(L, 3, replace=False)] = (rng.choice([-1, 1], 3)
+                                          * rng.uniform(1, 2, 3))
 X = Z0 @ W0.T; W = unit(X[rng.choice(N, L, replace=False)].T)
 for it in range(80):
-    Z = fista(X, W, .15)                                 # step 1: lasso for the codes
-    W = unit(np.linalg.solve(Z.T @ Z + 1e-3*np.eye(L), Z.T @ X).T)   # step 2: least squares
-print("atoms recovered (|cosine| > 0.95):", int((abs(W0.T @ W).max(1) > .95).sum()), "of", L)
-print("exact zeros in the codes:", round((Z == 0).mean(), 2), "  true fraction:", 1 - 3/L)
+    Z = fista(X, W, .15)                                 # 1: lasso codes
+    W = unit(np.linalg.solve(Z.T @ Z + 1e-3*np.eye(L), Z.T @ X).T)
+print("atoms recovered (|cos|>0.95):", int((abs(W0.T @ W).max(1) > .95).sum()),
+      "of", L)
+print("exact zeros:", round((Z == 0).mean(), 2), " true:", 1 - 3/L)
 ```
 
 ```text
-atoms recovered (|cosine| > 0.95): 24 of 24
-exact zeros in the codes: 0.82   true fraction: 0.875
+atoms recovered (|cos|>0.95): 24 of 24
+exact zeros: 0.82  true: 0.875
 ```
 
 ### Step 5 — Cross-book synthesis
@@ -1934,14 +1954,15 @@ The solution is given by the bottom eigenvectors of the sparse matrix $(\mathbf 
 import numpy as np
 from scipy.sparse.csgraph import shortest_path
 
-def sqdist(A, B): return np.maximum((A**2).sum(1)[:, None] + (B**2).sum(1) - 2*A @ B.T, 0)
+def sqdist(A, B):
+    return np.maximum((A**2).sum(1)[:, None] + (B**2).sum(1) - 2*A @ B.T, 0)
 
 def kpca(X, kernel, L):
     K = kernel(X, X); r, m = K.mean(0), K.mean()
-    lam, A = np.linalg.eigh(K - r - r[:, None] + m)       # centred Gram matrix
+    lam, A = np.linalg.eigh(K - r - r[:, None] + m)   # centred Gram matrix
     lam, A = lam[::-1][:L], A[:, ::-1][:, :L]
-    A = A/np.sqrt(lam)                                    # makes each feature-space axis a unit vector
-    def project(Xnew):                                    # works for new points too
+    A = A/np.sqrt(lam)                                # unit feature-space axes
+    def project(Xnew):                                # out-of-sample projection
         k = kernel(Xnew, X)
         return (k - k.mean(1, keepdims=True) - r + m) @ A
     return project
@@ -1952,23 +1973,26 @@ def classical_mds(D2, L):
 
 rng = np.random.default_rng(0)
 t = rng.uniform(0, 2*np.pi, 300); y = np.repeat([0, 1], 150)
-X = np.c_[np.cos(t), np.sin(t)]*np.where(y, 3., 1.)[:, None] + rng.normal(0, .1, (300, 2))
+X = (np.c_[np.cos(t), np.sin(t)] * np.where(y, 3., 1.)[:, None]
+     + rng.normal(0, .1, (300, 2)))
 pca = np.linalg.svd(X - X.mean(0), full_matrices=False); pca = pca[0]*pca[1]
 lin = kpca(X, lambda A, B: A @ B.T, 2)(X)
 print("linear kernel gives PCA:", np.allclose(abs(lin), abs(pca)))
 Z = kpca(X, lambda A, B: np.exp(-sqdist(A, B)/2), 3)(X)
 best = lambda z: max(max(((z > c) == y).mean(), ((z <= c) == y).mean()) for c in z)
-print("rings, best threshold on one coordinate: PCA", round(max(map(best, pca.T)), 3),
+print("rings, best threshold: PCA", round(max(map(best, pca.T)), 3),
       " kernel PCA", round(max(map(best, Z.T)), 3))
 
-s = np.sort(rng.uniform(1.5*np.pi, 4.5*np.pi, 500))       # position along a spiral
+s = np.sort(rng.uniform(1.5*np.pi, 4.5*np.pi, 500))   # arc pos along spiral
 X = np.c_[s*np.cos(s), s*np.sin(s)]
 D = np.sqrt(sqdist(X, X)); G = np.zeros_like(D)
-for i, nb in enumerate(np.argsort(D, 1)[:, 1:7]): G[i, nb] = D[i, nb]      # 6-neighbour graph
+for i, nb in enumerate(np.argsort(D, 1)[:, 1:7]):
+    G[i, nb] = D[i, nb]                               # 6-neighbour graph
 geo = shortest_path(G, directed=False)
-arc = .5*(s*np.sqrt(1 + s**2) + np.arcsinh(s))            # true length along the spiral
+arc = .5*(s*np.sqrt(1 + s**2) + np.arcsinh(s))        # true arc length
 corr = lambda z: round(abs(np.corrcoef(z[:, 0], arc)[0, 1]), 4)
-print("spiral, |corr| with arc length: PCA", corr(classical_mds(D**2, 1)), " Isomap", corr(classical_mds(geo**2, 1)))
+print("spiral |corr| with arc length: PCA", corr(classical_mds(D**2, 1)),
+      " Isomap", corr(classical_mds(geo**2, 1)))
 ```
 
 ```text
@@ -2162,12 +2186,13 @@ Practical wisdom, partly from Goodfellow (§12.5.1). **Cold start:** a new user 
 import numpy as np
 
 def nmf(V, L, rng, iters=500):
-    W, H = rng.uniform(.5, 1, (V.shape[0], L)), rng.uniform(.5, 1, (L, V.shape[1])); err = []
+    W = rng.uniform(.5, 1, (V.shape[0], L))
+    H = rng.uniform(.5, 1, (L, V.shape[1])); err = []
     for _ in range(iters):
         H *= (W.T @ V)/(W.T @ W @ H + 1e-12)
         W *= (V @ H.T)/(W @ H @ H.T + 1e-12)
         err.append(((V - W @ H)**2).sum())
-    assert (np.diff(err) < 1e-9).all()                    # Lee-Seung monotonicity
+    assert (np.diff(err) < 1e-9).all()                    # Lee-Seung monotone
     return W, H, err
 
 def lda_gibbs(docs, K, V, alpha, beta, rng, sweeps=80):
@@ -2178,34 +2203,38 @@ def lda_gibbs(docs, K, V, alpha, beta, rng, sweeps=80):
     for _ in range(sweeps):
         for d, doc in enumerate(docs):
             for i, w in enumerate(doc):
-                k = z[d][i]; ndk[d, k] -= 1; nkv[k, w] -= 1             # remove the token
+                k = z[d][i]; ndk[d, k] -= 1; nkv[k, w] -= 1  # remove token
                 p = (nkv[:, w] + beta)/(nkv.sum(1) + V*beta)*(ndk[d] + alpha)
                 k = np.searchsorted(np.cumsum(p), rng.random()*p.sum())
-                z[d][i] = k; ndk[d, k] += 1; nkv[k, w] += 1             # put it back
-    return (ndk + alpha)/(ndk + alpha).sum(1, keepdims=True), (nkv + beta)/(nkv + beta).sum(1, keepdims=True)
+                z[d][i] = k; ndk[d, k] += 1; nkv[k, w] += 1  # put back
+    th = (ndk + alpha)/(ndk + alpha).sum(1, keepdims=True)
+    ph = (nkv + beta)/(nkv + beta).sum(1, keepdims=True)
+    return th, ph
 
 rng = np.random.default_rng(0)
-parts = np.array([[1,1,0,0,0,0], [0,0,1,1,0,0], [0,0,0,0,1,1.]])        # three "strokes"
+parts = np.array([[1,1,0,0,0,0], [0,0,1,1,0,0], [0,0,0,0,1,1.]])
 W, H, err = nmf(rng.exponential(1, (100, 3)) @ parts, 3, rng)
-print(f"NMF error {err[0]:.1f} -> {err[-1]:.2f}, parts found:\n", (H/H.max(1, keepdims=True)).round(1))
+print(f"NMF error {err[0]:.1f} -> {err[-1]:.2f}, parts:\n",
+      (H/H.max(1, keepdims=True)).round(1))
 
 vocab = ["river", "stream", "bank", "money", "loan"]
 topics = np.array([[1/3, 1/3, 1/3, 0, 0], [0, 0, 1/3, 1/3, 1/3]])
 mix = rng.dirichlet([.3, .3], 40)
-docs = [[rng.choice(5, p=topics[rng.choice(2, p=th)]) for _ in range(20)] for th in mix]
+docs = [[rng.choice(5, p=topics[rng.choice(2, p=th)]) for _ in range(20)]
+        for th in mix]
 theta, phi = lda_gibbs(docs, 2, 5, .3, .1, rng)
 for row in phi: print("LDA topic", dict(zip(vocab, row.round(2).tolist())))
-print("|corr| of true and inferred topic share", abs(np.corrcoef(theta[:, 0], mix[:, 0])[0, 1]).round(3))
+print("|corr| topic share", abs(np.corrcoef(theta[:, 0], mix[:, 0])[0, 1]).round(3))
 ```
 
 ```text
-NMF error 502.5 -> 0.02, parts found:
+NMF error 502.5 -> 0.02, parts:
  [[0. 0. 0. 0. 1. 1.]
  [1. 1. 0. 0. 0. 0.]
  [0. 0. 1. 1. 0. 0.]]
 LDA topic {'river': 0.0, 'stream': 0.0, 'bank': 0.34, 'money': 0.32, 'loan': 0.34}
 LDA topic {'river': 0.29, 'stream': 0.34, 'bank': 0.37, 'money': 0.0, 'loan': 0.0}
-|corr| of true and inferred topic share 0.961
+|corr| topic share 0.961
 ```
 
 NMF finds the three strokes exactly, up to their order. LDA separates river language from bank language, and gives the word *bank* one third in *both* topics, as in the generating model. And now ratings:
@@ -2215,20 +2244,24 @@ import numpy as np
 
 def pmf(R, seen, L, lam, eta, epochs, rng):
     n, m = R.shape; mu = R[seen].mean(); f, g = np.zeros(n), np.zeros(m)
-    U, V = rng.normal(0, .1, (n, L)), rng.normal(0, .1, (m, L)); idx = np.argwhere(seen)
+    U, V = rng.normal(0, .1, (n, L)), rng.normal(0, .1, (m, L))
+    idx = np.argwhere(seen)
     for _ in range(epochs):
-        for i, j in rng.permutation(idx):                 # one observed rating at a time
+        for i, j in rng.permutation(idx):            # one rating at a time
             e = R[i, j] - mu - f[i] - g[j] - U[i] @ V[j]
             f[i] += eta*(e - lam*f[i]); g[j] += eta*(e - lam*g[j])
-            U[i], V[j] = U[i] + eta*(e*V[j] - lam*U[i]), V[j] + eta*(e*U[i] - lam*V[j])
+            U[i] += eta*(e*V[j] - lam*U[i])
+            V[j] += eta*(e*U[i] - lam*V[j])
     return mu + f[:, None] + g + U @ V.T
 
 rng = np.random.default_rng(0); n, m = 80, 100
-R = 3.5 + rng.normal(0, .3, (n, 1)) + rng.normal(0, .5, m) + .7*rng.normal(size=(n, 2)) @ rng.normal(size=(2, m))
-R += rng.normal(0, .3, (n, m)); seen = rng.random((n, m)) < .3       # 70 percent of the table is hidden
+R = (3.5 + rng.normal(0, .3, (n, 1)) + rng.normal(0, .5, m)
+     + .7*rng.normal(size=(n, 2)) @ rng.normal(size=(2, m)))
+R += rng.normal(0, .3, (n, m)); seen = rng.random((n, m)) < .3  # 70% hidden
 rmse = lambda P: round(np.sqrt(((P - R)[~seen]**2).mean()), 3)
 print("RMSE on hidden ratings: global mean", rmse(np.full((n, m), R[seen].mean())))
-filled = np.where(seen, R, R[seen].mean()); c = filled.mean(); a, d, b = np.linalg.svd(filled - c)
+filled = np.where(seen, R, R[seen].mean()); c = filled.mean()
+a, d, b = np.linalg.svd(filled - c)
 print("  zero-filled SVD, rank 2       ", rmse(c + a[:, :2]*d[:2] @ b[:2]))
 print("  biases only                   ", rmse(pmf(R, seen, 0, .05, .02, 40, rng)))
 print("  biases + 2 factors            ", rmse(pmf(R, seen, 2, .05, .02, 60, rng)))
@@ -2362,7 +2395,7 @@ Single-point moves mix slowly when a cluster has to be split or merged. Split–
 import numpy as np
 
 rng = np.random.default_rng(0)
-def crp(N, alpha):                                        # number of tables after N customers
+def crp(N, alpha):                                # table count after N draws
     n = []
     for i in range(N):
         k = np.searchsorted(np.cumsum(n + [alpha]), rng.random()*(i + alpha))
@@ -2370,35 +2403,40 @@ def crp(N, alpha):                                        # number of tables aft
         else: n[k] += 1
     return len(n)
 for alpha in (1, 5):
-    print(f"alpha={alpha}: simulated E[K]={np.mean([crp(500, alpha) for _ in range(400)]):.2f},",
+    print(f"alpha={alpha}: sim E[K]={np.mean([crp(500, alpha) for _ in range(400)]):.2f},",
           f"exact {sum(alpha/(alpha + i) for i in range(500)):.2f}")
 
-def dpmm(x, alpha, s2, m0, t0, sweeps):                   # x ~ N(mu_k, s2), mu_k ~ N(m0, t0)
-    def pred(xi, n, total):                               # posterior predictive of one table
+def dpmm(x, alpha, s2, m0, t0, sweeps):           # x ~ N(mu_k, s2)
+    def pred(xi, n, total):                       # predictive density
         v = 1/(1/t0 + n/s2); m = v*(m0/t0 + total/s2)
         return np.exp(-.5*(xi - m)**2/(v + s2))/np.sqrt(2*np.pi*(v + s2))
     z = [0]*len(x); n, tot = {0: len(x)}, {0: x.sum()}; Ks, top3 = [], []
     for sweep in range(sweeps):
         for i, xi in enumerate(x):
-            k = z[i]; n[k] -= 1; tot[k] -= xi             # customer i stands up
+            k = z[i]; n[k] -= 1; tot[k] -= xi     # customer leaves
             if n[k] == 0: del n[k], tot[k]
             new = max(n, default=-1) + 1; tables = list(n) + [new]
             p = [n[k]*pred(xi, n[k], tot[k]) for k in n] + [alpha*pred(xi, 0, 0.)]
             k = tables[np.searchsorted(np.cumsum(p), rng.random()*sum(p))]
-            z[i] = k; n[k] = n.get(k, 0) + 1; tot[k] = tot.get(k, 0.) + xi   # and sits down
-        if sweep >= sweeps//2: Ks.append(len(n)); top3.append(sum(sorted(n.values())[-3:])/len(x))
+            z[i] = k; n[k] = n.get(k, 0) + 1
+            tot[k] = tot.get(k, 0.) + xi          # sits down
+        if sweep >= sweeps//2:
+            Ks.append(len(n))
+            top3.append(sum(sorted(n.values())[-3:])/len(x))
     return np.bincount(Ks)/len(Ks), np.mean(top3)
 
 x = np.r_[rng.normal(-5, 1, 50), rng.normal(0, 1, 50), rng.normal(5, 1, 50)]
 pK, top3 = dpmm(x, 1., 1., 0., 25., 2000)
-print("p(number of occupied clusters):", {k: float(p.round(2)) for k, p in enumerate(pK) if p > .005})
+print("p(occupied clusters):\n ", {k: float(p.round(2))
+                                    for k, p in enumerate(pK) if p > .005})
 print("share of the data in the three largest clusters:", top3.round(3))
 ```
 
 ```text
-alpha=1: simulated E[K]=6.88, exact 6.79
-alpha=5: simulated E[K]=23.82, exact 23.59
-p(number of occupied clusters): {3: 0.01, 4: 0.08, 5: 0.19, 6: 0.26, 7: 0.2, 8: 0.12, 9: 0.08, 10: 0.04, 11: 0.02}
+alpha=1: sim E[K]=6.88, exact 6.79
+alpha=5: sim E[K]=23.82, exact 23.59
+p(occupied clusters):
+  {3: 0.01, 4: 0.08, 5: 0.19, 6: 0.26, 7: 0.2, 8: 0.12, 9: 0.08, 10: 0.04, 11: 0.02}
 share of the data in the three largest clusters: 0.849
 ```
 
